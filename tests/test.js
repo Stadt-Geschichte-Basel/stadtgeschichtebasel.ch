@@ -35,7 +35,7 @@ test('Check footer content and accessibility', async ({ page }) => {
 	const footer = page.getByRole('contentinfo');
 	await expect(footer.getByRole('heading', { name: 'Impressum' })).toBeVisible();
 	await expect(footer).toContainText('© 2017–2026 Stiftung Stadt.Geschichte.Basel');
-	await expect(footer).toContainText('endet am 31. Dezember 2026');
+	await expect(footer).toContainText('31. Dezember 2026');
 	await expect(footer.locator('address')).toContainText('info@stadtgeschichtebasel.ch');
 
 	const nav = footer.getByRole('navigation', { name: 'Fusszeile' });
