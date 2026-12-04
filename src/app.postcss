@@ -4,6 +4,11 @@
 @tailwind variants;
 
 /*place global styles here */
+
+/* Hide the closed project notice before the app starts. The id is also in src/lib/config.js (projectNotice.id). Change both together. */
+html[data-notice-dismissed='2026-closure'] #project-notice {
+	display: none;
+}
 html,
 body {
 	@apply h-full;
