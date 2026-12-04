@@ -35,7 +35,6 @@ test('Check footer content and accessibility', async ({ page }) => {
 	const footer = page.getByRole('contentinfo');
 	await expect(footer.getByRole('heading', { name: 'Impressum' })).toBeVisible();
 	await expect(footer).toContainText('© 2017–2026 Stiftung Stadt.Geschichte.Basel');
-	await expect(footer).toContainText('31. Dezember 2026');
 	await expect(footer.locator('address')).toContainText('info@stadtgeschichtebasel.ch');
 
 	const nav = footer.getByRole('navigation', { name: 'Fusszeile' });
@@ -48,4 +47,44 @@ test('Check footer content and accessibility', async ({ page }) => {
 		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
 		.analyze();
 	expect(results.violations).toEqual([]);
+});
+
+test('Check project notice', async ({ page, browser }) => {
+	await page.goto('/');
+	const notice = page.getByRole('region', { name: 'Hinweis zum Projektstatus' });
+	await expect(notice).toBeVisible();
+	await expect(notice).toContainText('Wir haben Basler Geschichte geschrieben.');
+
+	const noticeScan = await new AxeBuilder({ page })
+		.include('#project-notice')
+		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+		.analyze();
+	expect(noticeScan.violations).toEqual([]);
+
+	const landmarkScan = await new AxeBuilder({ page })
+		.withRules([
+			'landmark-one-main',
+			'landmark-no-duplicate-banner',
+			'landmark-no-duplicate-contentinfo',
+			'landmark-banner-is-top-level',
+			'landmark-main-is-top-level',
+			'landmark-unique'
+		])
+		.analyze();
+	expect(landmarkScan.violations).toEqual([]);
+
+	await notice.getByRole('button', { name: 'Hinweis schliessen' }).click();
+	await expect(notice).toBeHidden();
+	await expect(page.locator('#page-content')).toBeFocused();
+
+	await page.reload();
+	await expect(page.locator('#project-notice')).toBeHidden();
+	await page.goto('/blog');
+	await expect(page.locator('#project-notice')).toBeHidden();
+
+	const context = await browser.newContext();
+	const freshPage = await context.newPage();
+	await freshPage.goto(new URL('/', page.url()).href);
+	await expect(freshPage.getByRole('region', { name: 'Hinweis zum Projektstatus' })).toBeVisible();
+	await context.close();
 });

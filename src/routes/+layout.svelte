@@ -2,6 +2,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/stores';
 	import Navigation from '$lib/components/Navigation.svelte';
+	import ProjectNotice from '$lib/components/ProjectNotice.svelte';
 	import * as config from '$lib/config';
 	import {
 		AppShell,
@@ -154,6 +155,7 @@
 	<svelte:fragment slot="sidebarLeft">
 		<Navigation />
 	</svelte:fragment>
+	<ProjectNotice />
 	<slot />
 	<svelte:fragment slot="pageFooter">
 		<div class="prose prose-sm p-4">
@@ -165,7 +167,6 @@
 					4051 Basel<br />
 					<a class="anchor" href="mailto:{config.email}">{config.email}</a>
 				</address>
-				<p>{config.projectStatus}</p>
 			</section>
 
 			<nav aria-label="Fusszeile">

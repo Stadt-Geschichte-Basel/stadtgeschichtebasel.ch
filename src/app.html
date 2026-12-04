@@ -27,6 +27,15 @@
 			crossorigin
 		/>
 		<meta name="viewport" content="width=device-width" />
+		<script>
+			// Hide a closed project notice before the first paint (see src/lib/components/ProjectNotice.svelte)
+			try {
+				const dismissed = localStorage.getItem('sgb-notice-dismissed');
+				if (dismissed) document.documentElement.dataset.noticeDismissed = dismissed;
+			} catch {
+				// Storage is blocked: show the notice
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 
