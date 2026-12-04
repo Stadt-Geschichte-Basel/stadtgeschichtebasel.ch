@@ -510,11 +510,7 @@ The project implements:
    - Preview CMS changes before publishing
    - Staging environment
 
-5. **Analytics**
-   - Privacy-friendly analytics (Plausible, etc.)
-   - User behavior insights
-
-6. **Performance Monitoring**
+5. **Performance Monitoring**
    - Real User Monitoring (RUM)
    - Synthetic monitoring
 
