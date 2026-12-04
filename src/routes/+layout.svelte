@@ -19,6 +19,14 @@
 			};
 		drawerStore.open(drawerSettings);
 	}
+	/** @type {Array<{label: string, href: string, external?: boolean}>} */
+	const footerLinks = [
+		{ label: 'Datenschutz', href: '/datenschutzerklaerung' },
+		{ label: 'Barrierefreiheit', href: '/barrierefreiheitserklaerung' },
+		{ label: 'Credits', href: '/credits' },
+		{ label: 'Forschung', href: 'https://forschung.stadtgeschichtebasel.ch/', external: true },
+		{ label: 'Open Access', href: config.openAccessUrl, external: true }
+	];
 	$: classesPageContentPartner = $page.url.pathname === '/partner' ? 'overflow-hidden' : '';
 	$: classesPageFooterPartner = $page.url.pathname === '/partner' ? 'hidden' : '';
 	$: classesPageFooterDataStories = $page.url.pathname.startsWith('/data-stories') ? 'hidden' : '';
@@ -150,37 +158,37 @@
 	<svelte:fragment slot="pageFooter">
 		<div class="prose prose-sm p-4">
 			<section>
-				<div class="h5">Impressum</div>
-				<p>
+				<h2 class="h5">Impressum</h2>
+				<address class="not-italic">
 					{config.author}<br />
 					Hirschgässlein 21<br />
 					4051 Basel<br />
 					<a class="anchor" href="mailto:{config.email}">{config.email}</a>
-				</p>
+				</address>
+				<p>{config.projectStatus}</p>
 			</section>
 
-			<section>
-				<p>
-					© 2024
-					<span class="mx-2 opacity-10" aria-hidden="true">|</span>
-					<a class="anchor" href="/datenschutzerklaerung">Datenschutz</a>
-					<span class="mx-2 opacity-10" aria-hidden="true">|</span>
-					<a class="anchor" href="/barrierefreiheitserklaerung">Barrierefreiheit</a>
-					<span class="mx-2 opacity-10" aria-hidden="true">|</span>
-					<a class="anchor" href="/credits">Credits</a>
-					<span class="mx-2 opacity-10" aria-hidden="true">|</span>
-					<a
-						class="anchor"
-						href="https://forschung.stadtgeschichtebasel.ch/"
-						target="_blank"
-						rel="noopener noreferrer">Forschung</a
-					>
-					<span class="mx-2 opacity-10" aria-hidden="true">|</span>
-					<a class="anchor" href={config.openAccessUrl} target="_blank" rel="noopener noreferrer"
-						>Open Access</a
-					>
-				</p>
-			</section>
+			<nav aria-label="Fusszeile">
+				<ul role="list" class="not-prose flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm">
+					{#each footerLinks as link}
+						<li>
+							{#if link.external}
+								<a
+									class="anchor inline-flex min-h-6 items-center"
+									href={link.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									>{link.label}<span class="sr-only">&nbsp;(öffnet in neuem Tab)</span></a
+								>
+							{:else}
+								<a class="anchor inline-flex min-h-6 items-center" href={link.href}>{link.label}</a>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			</nav>
+
+			<p><small>© {config.projectPeriod} {config.author}</small></p>
 		</div>
 	</svelte:fragment>
 </AppShell>

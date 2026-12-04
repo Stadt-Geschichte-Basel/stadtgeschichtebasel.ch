@@ -38,6 +38,19 @@ export const description =
 export const email = 'info@stadtgeschichtebasel.ch';
 
 /**
+ * The years of the project, shown in the copyright notice.
+ * @type {string}
+ */
+export const projectPeriod = '2017–2026';
+
+/**
+ * The status of the project, shown in the footer.
+ * @type {string}
+ */
+export const projectStatus =
+	'Das Projekt Stadt.Geschichte.Basel endet am 31. Dezember 2026. Nach Projektende wird die Website nicht mehr aktiv betreut.';
+
+/**
  * The URL of the freely available Open Access edition of the books.
  * @type {string}
  */

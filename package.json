@@ -46,6 +46,7 @@
 		"clean": "rm -Rf static/files/* && touch static/files/.gitkeep && rm -Rf src/pages/* && touch src/pages/.gitkeep && rm -Rf src/posts/* && touch src/posts/.gitkeep"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@divriots/jampack": "^0.34.2",
 		"@playwright/test": "^1.64.1",
 		"@skeletonlabs/skeleton": "^2.11.0",
