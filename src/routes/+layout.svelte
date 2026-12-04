@@ -158,7 +158,7 @@
 	<ProjectNotice />
 	<slot />
 	<svelte:fragment slot="pageFooter">
-		<div class="prose prose-sm p-4">
+		<div class="prose prose-sm relative p-4">
 			<section>
 				<h2 class="h5">Impressum</h2>
 				<address class="not-italic">
