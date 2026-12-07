@@ -38,6 +38,24 @@ export const description =
 export const email = 'info@stadtgeschichtebasel.ch';
 
 /**
+ * The years of the project, shown in the copyright notice.
+ * @type {string}
+ */
+export const projectPeriod = '2017–2026';
+
+/**
+ * The project-status notice at the top of every page.
+ * Change id to show the notice again to visitors who closed it.
+ * The id is also in src/app.postcss. Change both together.
+ * @type {{ id: string, lead: string, text: string }}
+ */
+export const projectNotice = {
+	id: '2026-closure',
+	lead: 'Wir haben Basler Geschichte geschrieben.',
+	text: 'Ende 2026 schliesst Stadt.Geschichte.Basel ab – alle Bände, Forschungsdaten und Data Stories bleiben hier frei zugänglich. Viel Freude beim Entdecken!'
+};
+
+/**
  * The URL of the freely available Open Access edition of the books.
  * @type {string}
  */
