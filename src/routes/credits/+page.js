@@ -77,7 +77,9 @@ export async function load({ fetch }) {
 			...credits
 		};
 	} catch (error) {
-		console.error('Error:', error);
-		throw new Error('Failed to fetch credits data');
+		// Keep the page when the GitHub API fails (for example a rate limit in CI).
+		// A thrown error would drop /credits from the build and fail the deployment audit.
+		console.warn('Credits: could not load contributors from GitHub.', error);
+		return { contributors: [] };
 	}
 }
