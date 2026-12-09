@@ -387,6 +387,20 @@ This project is maintained by [@Stadt-Geschichte-Basel](https://github.com/Stadt
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests to us.
 
+## Archive and citation
+
+This repository holds the source code of the portal. The Zenodo archive of a tagged release holds source code only. It does not hold the rendered website, the content management system, the Hypotheses blog content, or the research data.
+
+Cite the software with the concept DOI. Cite a specific release with its version DOI. Both DOIs appear on the [Zenodo record](https://zenodo.org/communities/stadt-geschichte-basel/) after the release. See `CITATION.cff`.
+
+The project ends on 31 December 2026. This software has no maintenance or support commitment after that date.
+
+### Rights
+
+- Code: GNU Affero General Public License v3.0.
+- Fonts: `static/fonts` holds Euclid Circular B. This font has a commercial licence. The right to pass on these files is not clear. Do not reuse them without your own licence.
+- Content: texts and images from the blog belong to their authors and rights holders. They are not part of the AGPL grant.
+
 ## Versioning
 
 We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/tags).

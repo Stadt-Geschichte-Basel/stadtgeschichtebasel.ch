@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: 'If you use this software, cite it as below.'
+type: software
+title: 'stadtgeschichtebasel.ch'
+abstract: >-
+  Source code of the web portal stadtgeschichtebasel.ch of Stadt.Geschichte.Basel.
+  It is a static SvelteKit site. It shows the blog, the agenda, the archive and
+  the map of places. This archive holds source code only. It does not hold the
+  rendered website, the content management system, or the Hypotheses blog
+  content. The project ends on 31 December 2026. This software has no
+  maintenance or support commitment after that date.
+authors:
+  - family-names: Mähr
+    given-names: Moritz
+    orcid: 'https://orcid.org/0000-0002-1367-1618'
+    affiliation: 'Universität Basel'
+  - family-names: Twente
+    given-names: Moritz
+    affiliation: 'Universität Basel'
+  - family-names: Görlich
+    given-names: Nico
+    affiliation: 'Universität Basel'
+license: AGPL-3.0-only
+version: 1.0.0-rc.1
+date-released: 2026-12-09
+url: 'https://stadtgeschichtebasel.ch/'
+repository-code: 'https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch'
+keywords:
+  - Stadt.Geschichte.Basel
+  - SvelteKit
+  - web portal
+  - digital history
+  - public history
+  - Basel
