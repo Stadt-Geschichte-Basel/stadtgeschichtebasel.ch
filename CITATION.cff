@@ -20,6 +20,7 @@ authors:
   - family-names: Görlich
     given-names: Nico
     affiliation: 'Universität Basel'
+doi: 10.5281/zenodo.25003657
 license: AGPL-3.0-only
 version: 1.0.0-rc.1
 date-released: 2026-12-09
