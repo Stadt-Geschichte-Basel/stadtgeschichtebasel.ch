@@ -391,7 +391,10 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 This repository holds the source code of the portal. The Zenodo archive of a tagged release holds source code only. It does not hold the rendered website, the content management system, the Hypotheses blog content, or the research data.
 
-Cite the software with the concept DOI. Cite a specific release with its version DOI. Both DOIs appear on the [Zenodo record](https://zenodo.org/communities/stadt-geschichte-basel/) after the release. See `CITATION.cff`.
+Cite the software with the concept DOI [10.5281/zenodo.25003657](https://doi.org/10.5281/zenodo.25003657). Cite a specific release with its version DOI. The release v1.0.0-rc.1 has the version DOI [10.5281/zenodo.25003658](https://doi.org/10.5281/zenodo.25003658). See `CITATION.cff`.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25003657.svg)](https://doi.org/10.5281/zenodo.25003657)
+[![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch)
 
 The project ends on 31 December 2026. This software has no maintenance or support commitment after that date.
 
