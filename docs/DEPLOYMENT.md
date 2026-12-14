@@ -1,6 +1,6 @@
 # Deployment
 
-The CI workflow deploys the site to GitHub Pages. Before [#222](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/222), the workflow published the site to Cloudflare Pages. The workflow no longer publishes to Cloudflare Pages. Until the DNS cutover, `stadtgeschichtebasel.ch` still points to Cloudflare Pages, which keeps its last deployment.
+The CI workflow deploys the site to GitHub Pages. Before [#222](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/222), the workflow published the site to Cloudflare Pages. The workflow no longer publishes to Cloudflare Pages. The DNS cutover is done. On 14 December 2026, the `A` records of `stadtgeschichtebasel.ch` pointed to GitHub Pages, `www` was a `CNAME` to `stadt-geschichte-basel.github.io`, and the response header was `server: GitHub.com`. Cloudflare Pages keeps its last deployment.
 
 ## Table of Contents
 
@@ -87,7 +87,7 @@ The report also shows the host that served the site: GitHub Pages or Cloudflare.
 
 ## Cutover
 
-The cutover moves `stadtgeschichtebasel.ch` and `www.stadtgeschichtebasel.ch` to GitHub Pages. Do the cutover soon after the merge of #222. Until the cutover, the live site shows no new CMS content, because Cloudflare Pages gets no new deployments. The DNS zone stays on Cloudflare. The records for GitHub Pages use the proxy status "DNS only", so that GitHub can issue the certificate for HTTPS.
+The cutover moved `stadtgeschichtebasel.ch` and `www.stadtgeschichtebasel.ch` to GitHub Pages. This section is the record of the procedure. The DNS zone stays on Cloudflare. The records for GitHub Pages use the proxy status "DNS only", so that GitHub can issue the certificate for HTTPS.
 
 You need:
 
