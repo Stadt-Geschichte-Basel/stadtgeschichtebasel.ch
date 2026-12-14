@@ -9,7 +9,7 @@ The open-source code of the digital portal of Stadt.Geschichte.Basel.
 
 ## Overview
 
-Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a historical research project at the University of Basel in Switzerland, funded with over 9 million Swiss Francs from public and private sources, running from 2017 to 2025. It is a comprehensive digital and print project that aims to present the multifaceted history of Basel from its earliest beginnings to the present day. Visit [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch) to see how our digital portal brings Basel's history to life. This live site showcases the practical application of our open-source code, offering an interactive experience of Basel's rich heritage.
+Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a historical research project at the University of Basel in Switzerland, funded with over 9 million Swiss Francs from public and private sources, running from 2017 to 2026. It is a comprehensive digital and print project that aims to present the multifaceted history of Basel from its earliest beginnings to the present day. Visit [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch) to see how our digital portal brings Basel's history to life. This live site showcases the practical application of our open-source code, offering an interactive experience of Basel's rich heritage.
 
 [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/) seeks to bridge research gaps and present historical findings in accessible formats. Our project encompasses an [extensive nine-volume book series](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html), an overview volume, a digital portal, and a digital platform for research data. Hosted at the University of Basel, this project aims to make historical research and insights accessible to scholars and the public like never before.
 
@@ -391,7 +391,10 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
 
 This repository holds the source code of the portal. The Zenodo archive of a tagged release holds source code only. It does not hold the rendered website, the content management system, the Hypotheses blog content, or the research data.
 
-Cite the software with the concept DOI. Cite a specific release with its version DOI. Both DOIs appear on the [Zenodo record](https://zenodo.org/communities/stadt-geschichte-basel/) after the release. See `CITATION.cff`.
+Cite the software with the concept DOI [10.5281/zenodo.25003657](https://doi.org/10.5281/zenodo.25003657). Cite a specific release with its version DOI. The release v1.0.0-rc.1 has the version DOI [10.5281/zenodo.25003658](https://doi.org/10.5281/zenodo.25003658). See `CITATION.cff`.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25003657.svg)](https://doi.org/10.5281/zenodo.25003657)
+[![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch)
 
 The project ends on 31 December 2026. This software has no maintenance or support commitment after that date.
 
