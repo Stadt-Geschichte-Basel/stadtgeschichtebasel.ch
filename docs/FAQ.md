@@ -142,7 +142,7 @@ The prebuild script will fail. Since the site is static, the existing deployed v
 
 ### Where is the site hosted?
 
-The CI deploys the site to [GitHub Pages](https://docs.github.com/en/pages). Until the DNS cutover, `stadtgeschichtebasel.ch` still points to [Cloudflare Pages](https://pages.cloudflare.com/), which shows the last version from before the move. See [Deployment](DEPLOYMENT.md).
+The CI deploys the site to [GitHub Pages](https://docs.github.com/en/pages). `stadtgeschichtebasel.ch` points to GitHub Pages (checked on 14 December 2026: the `A` records use GitHub Pages IP addresses and the response header is `server: GitHub.com`). The DNS zone stays on Cloudflare. See [Deployment](DEPLOYMENT.md).
 
 ### How does deployment work?
 
