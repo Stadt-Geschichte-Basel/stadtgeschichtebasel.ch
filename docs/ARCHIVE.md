@@ -67,11 +67,9 @@ Fonts (`static/fonts`), CSS, JavaScript and all other media are local. The pages
 
 ## Preserve the Accepted Build
 
-The authoritative archive comes from CI, not from a local computer. The local build environment can differ from the defined software state (Node version, operating system, dependency cache). The workflow `.github/workflows/archive.yml` builds from the tag with the locked dependencies, Node 22 and the pinned actions. A person starts it by hand. It never starts by itself.
+The authoritative archive comes from CI, not from a local computer. The local build environment can differ from the defined software state (Node version, operating system, dependency cache). The workflow `.github/workflows/archive.yml` builds from the tag with the locked dependencies, Node 22 and the pinned actions.
 
-1. Open the workflow "Archive" in the Actions tab of the repository and start it.
-2. Enter the accepted tag in `ref` (for example `v1.0.0`).
-3. Enter the same tag in `release_tag` to attach the files to the GitHub release. Leave it empty to keep them as a workflow artifact only (retention: 90 days). Tick `no_agenda` only if the build no longer reads the agenda.
+The workflow runs only when someone publishes a release. It does not run on a pre-release (for example a release candidate), on a push or on a schedule. It checks out the tag of the release, builds it, and attaches the files to that same release. It also keeps them as a workflow artifact for 90 days. If the build no longer reads the agenda, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before you publish the release. To repeat a failed run, use "Re-run" on the workflow run in the Actions tab.
 
 The workflow does the same steps as a local run: `pnpm install --frozen-lockfile`, `pnpm run build`, `pnpm run audit:build --strict` and `pnpm run archive:build`. A local run is for tests only. Its `MANIFEST.json` shows `"madeBy": "local"`. The CI run shows `"madeBy": "ci"` and the link to the run.
 
@@ -89,8 +87,8 @@ On 15 December 2026 the bundles held 11 pages, 207 posts, 724 media files (16 PD
 Notes:
 
 - A GitHub–Zenodo release archives the source tree only. It does not take release files. The bundles stay on the GitHub release. Copy them to a second place that you control (see [Open Decisions](#open-decisions)).
-- The repository is public, so the release files are public. The rights of the CMS media are not part of the AGPL grant. Clear the rights before you attach the files to a release.
-- The build reads the live CMS. Start the workflow after the final editorial switch, so that the archive holds the accepted state.
+- The repository is public, so the release files are public. The rights of the CMS media are not part of the AGPL grant. Clear the rights before you publish the final release, because publishing starts the workflow.
+- The build reads the live CMS. Publish the final release after the final editorial switch, so that the archive holds the accepted state.
 - Do not commit the bundles to this repository. The central GitHub backup already holds the repository, so do not copy the source again.
 
 ## Serve the Preserved Site
