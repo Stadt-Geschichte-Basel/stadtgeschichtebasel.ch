@@ -1,4 +1,12 @@
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import {
+	accessSync,
+	chmodSync,
+	constants,
+	mkdirSync,
+	mkdtempSync,
+	rmSync,
+	writeFileSync
+} from 'fs';
 import { connect } from 'net';
 import { tmpdir } from 'os';
 import path from 'path';
@@ -79,7 +87,16 @@ describe('build server', () => {
 		expect((await fetch(`${origin}/blog`)).status).toBe(200);
 	});
 
-	it('answers an unreadable file with 500 and keeps running', async () => {
+	it('answers an unreadable file with 500 and keeps running', async (context) => {
+		// Windows and a root user can still read a file with mode 000
+		let readable = true;
+		try {
+			accessSync(path.join(root, 'locked.txt'), constants.R_OK);
+		} catch {
+			readable = false;
+		}
+		if (readable) context.skip();
+
 		const response = await fetch(`${origin}/locked.txt`);
 		expect(response.status).toBe(500);
 		expect((await fetch(`${origin}/blog`)).status).toBe(200);
