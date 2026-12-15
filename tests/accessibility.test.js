@@ -19,12 +19,7 @@ for (const path of pages) {
 	test(`Complete page ${path} has no axe violations`, async ({ page }) => {
 		await page.goto(path);
 		await page.waitForLoadState('networkidle');
-		const results = await new AxeBuilder({ page })
-			.withTags(wcagTags)
-			// Known CMS content: the linked screenshot of the research platform has no alt text.
-			// Fix it in the Hypotheses media library, not here (see docs/ACCESSIBILITY.md).
-			.exclude('a:has(> img[src$="FDP_Screenshot.webp"])')
-			.analyze();
+		const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
 		expect(results.violations).toEqual([]);
 	});
 
