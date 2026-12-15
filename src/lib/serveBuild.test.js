@@ -4,8 +4,11 @@ import path from 'path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createBuildServer, resolveFile } from './serveBuild.mjs';
 
+/** @type {string} */
 let root;
+/** @type {import('http').Server} */
 let server;
+/** @type {string} */
 let origin;
 
 beforeAll(async () => {
@@ -17,8 +20,9 @@ beforeAll(async () => {
 	writeFileSync(path.join(root, '404.html'), 'not found page');
 	writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *');
 	server = createBuildServer(root);
-	await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-	origin = `http://127.0.0.1:${server.address().port}`;
+	await new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(undefined)));
+	const { port } = /** @type {import('net').AddressInfo} */ (server.address());
+	origin = `http://127.0.0.1:${port}`;
 });
 
 afterAll(() => {

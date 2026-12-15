@@ -102,6 +102,11 @@ test.describe('Mobile navigation', () => {
 	});
 });
 
+test('Each data story frame has the title of its story', async ({ page }) => {
+	await page.goto('/data-stories/schulden-in-der-stadt', { waitUntil: 'domcontentloaded' });
+	await expect(page.locator('iframe')).toHaveAttribute('title', 'Schulden in der Stadt');
+});
+
 test.describe('Partner page', () => {
 	const map = JSON.parse(readFileSync('src/lib/data/map.json', 'utf8'));
 

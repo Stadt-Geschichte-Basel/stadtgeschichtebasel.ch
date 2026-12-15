@@ -41,7 +41,7 @@
 				if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
 			});
 		}
-		drawerWasOpen = state.open;
+		drawerWasOpen = Boolean(state.open);
 	});
 	/** @type {Array<{label: string, href: string, external?: boolean}>} */
 	const footerLinks = [
