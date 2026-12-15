@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/ACCESSIBILITY.md`: tests, known limits and the CMS changes that the editors must make
 - `AGENDA_XML_FILE` to build with a saved Agendabasel export. The live build is unchanged.
 - `pnpm run archive:build`, `pnpm run build:preserved` and `pnpm run serve:build`
+- Workflow `archive.yml`: builds the accepted tag in CI and packs the rendered website (with all PDFs) and the CMS inputs. It can attach them to a GitHub release. It starts by hand only.
 - `tests/accessibility.test.js`: axe, keyboard and 320 pixel tests for representative pages
 
 ### Changed

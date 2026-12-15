@@ -12,6 +12,9 @@ import path from 'path';
  * Run it after `pnpm run build`, on a clean checkout of the accepted tag. See docs/ARCHIVE.md.
  * The script stops before it writes any file if the Agendabasel export is not available or not usable.
  * Pass --no-agenda if the build no longer reads the agenda.
+ * It checks that the rendered website holds every PDF of the downloaded media.
+ * The release archive comes from CI (workflow `archive.yml`), because the local build environment can differ
+ * from the defined software state. The manifest records where the archive was made.
  * Usage: node src/lib/archiveInputs.mjs [--no-agenda]
  */
 
@@ -41,6 +44,18 @@ function countFiles(dir) {
 }
 
 /**
+ * Lists the PDF files below a directory, as paths relative to it.
+ * @param {string} dir
+ * @returns {Array<string>}
+ */
+function listPdfs(dir) {
+	return fs
+		.readdirSync(dir, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.pdf'))
+		.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)));
+}
+
+/**
  * Calculates the SHA-256 checksum of a file.
  * @param {string} file
  * @returns {string}
@@ -62,6 +77,18 @@ const inputDirs = ['src/pages', 'src/posts', 'static/files'];
 for (const dir of inputDirs) {
 	if (!fs.existsSync(dir) || countFiles(dir) === 0) {
 		console.error(`${dir} is empty. Run "pnpm run build" first, so that the CMS inputs exist.`);
+		process.exit(1);
+	}
+}
+
+// The rendered website must hold every PDF of the downloaded media. Check this before any output is written.
+const inputPdfs = listPdfs('static/files');
+if (fs.existsSync('build/index.html')) {
+	const missing = inputPdfs.filter((pdf) => !fs.existsSync(path.join('build/files', pdf)));
+	if (missing.length > 0) {
+		console.error(
+			`The rendered website in build/ lacks ${missing.length} PDF file(s), for example ${missing[0]}. Nothing was written. Run "pnpm run build" again.`
+		);
 		process.exit(1);
 	}
 }
@@ -117,12 +144,21 @@ const manifest = {
 	commit: run('git', ['rev-parse', 'HEAD']),
 	describe: run('git', ['describe', '--tags', '--always']),
 	workingTreeClean: !dirty,
+	madeBy: process.env.GITHUB_ACTIONS ? 'ci' : 'local',
+	ci: process.env.GITHUB_ACTIONS
+		? {
+				run: `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+				ref: process.env.GITHUB_REF,
+				runnerImage: `${process.env.ImageOS ?? ''} ${process.env.ImageVersion ?? ''}`.trim()
+			}
+		: null,
 	node: process.version,
 	pnpm: run('pnpm', ['--version']),
 	inputs: {
 		pages: countFiles('src/pages'),
 		posts: countFiles('src/posts'),
 		files: countFiles('static/files'),
+		pdfFiles: inputPdfs.length,
 		agendaExportSaved: agendaSaved
 	},
 	renderedFiles: hasBuild ? countFiles('build') : null,

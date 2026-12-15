@@ -67,26 +67,31 @@ Fonts (`static/fonts`), CSS, JavaScript and all other media are local. The pages
 
 ## Preserve the Accepted Build
 
-Do this on a clean checkout of the accepted tag, after the final accepted production build.
+The authoritative archive comes from CI, not from a local computer. The local build environment can differ from the defined software state (Node version, operating system, dependency cache). The workflow `.github/workflows/archive.yml` builds from the tag with the locked dependencies, Node 22 and the pinned actions. A person starts it by hand. It never starts by itself.
 
-```bash
-pnpm install --frozen-lockfile
-pnpm run build
-pnpm run archive:build
-```
+1. Open the workflow "Archive" in the Actions tab of the repository and start it.
+2. Enter the accepted tag in `ref` (for example `v1.0.0`).
+3. Enter the same tag in `release_tag` to attach the files to the GitHub release. Leave it empty to keep them as a workflow artifact only (retention: 90 days). Tick `no_agenda` only if the build no longer reads the agenda.
 
-`archive:build` fetches the Agendabasel export first. If the export is not available or not usable, the script stops with an error before it writes any file. Run `pnpm run archive:build -- --no-agenda` if the build no longer reads the agenda. The script then leaves the export out of the bundle. It writes these files to `archive/`. Git ignores the directory.
+The workflow does the same steps as a local run: `pnpm install --frozen-lockfile`, `pnpm run build`, `pnpm run audit:build --strict` and `pnpm run archive:build`. A local run is for tests only. Its `MANIFEST.json` shows `"madeBy": "local"`. The CI run shows `"madeBy": "ci"` and the link to the run.
 
-| File                                | Content                                                                       |
-| ----------------------------------- | ----------------------------------------------------------------------------- |
-| `sgb-portal-inputs-<commit>.tar.gz` | `src/pages`, `src/posts`, `static/files` and `archive/agendabasel-export.xml` |
-| `sgb-portal-site-<commit>.tar.gz`   | The rendered website (`build/`)                                               |
-| `MANIFEST.json`                     | Commit, tag description, versions, counts, size and SHA-256 of each file      |
-| `SHA256SUMS`                        | Checksums. Check them with `shasum -a 256 -c SHA256SUMS`.                     |
+`archive:build` fetches the Agendabasel export first. If the export is not available or not usable, the script stops with an error before it writes any file. It also stops if the rendered website lacks a PDF of the downloaded media. It writes these files to `archive/`. Git ignores the directory.
 
-On 15 December 2026 the bundles held 11 pages, 207 posts, 724 media files and 1453 rendered files. The input bundle was 145 MB and the site bundle was 150 MB.
+| File                                | Content                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `sgb-portal-inputs-<commit>.tar.gz` | `src/pages`, `src/posts`, `static/files` (including all PDFs) and `archive/agendabasel-export.xml`              |
+| `sgb-portal-site-<commit>.tar.gz`   | The complete rendered website (`build/`), including all PDFs                                                    |
+| `MANIFEST.json`                     | Commit, tag description, origin (CI or local), versions, counts (including PDFs), size and SHA-256 of each file |
+| `SHA256SUMS`                        | Checksums. Check them with `shasum -a 256 -c SHA256SUMS`.                                                       |
 
-Store both bundles together with `MANIFEST.json` and `SHA256SUMS` in a place that you control. Do not commit them to this repository. The central GitHub backup already holds the repository, so do not copy the source again.
+On 15 December 2026 the bundles held 11 pages, 207 posts, 724 media files (16 PDFs) and 1453 rendered files. The input bundle was 145 MB and the site bundle was 150 MB.
+
+Notes:
+
+- A GitHub–Zenodo release archives the source tree only. It does not take release files. The bundles stay on the GitHub release. Copy them to a second place that you control (see [Open Decisions](#open-decisions)).
+- The repository is public, so the release files are public. The rights of the CMS media are not part of the AGPL grant. Clear the rights before you attach the files to a release.
+- The build reads the live CMS. Start the workflow after the final editorial switch, so that the archive holds the accepted state.
+- Do not commit the bundles to this repository. The central GitHub backup already holds the repository, so do not copy the source again.
 
 ## Serve the Preserved Site
 
@@ -130,7 +135,7 @@ On 15 December 2026, a fresh clone of commit `e27d9ae` rebuilt the site with all
 
 ## Open Decisions
 
-- Where the team stores the two bundles, and whether the media may be published. The rights of the CMS media are not part of the AGPL grant.
+- Where the team stores a second copy of the two bundles, and whether the media may be published on the release. The rights of the CMS media are not part of the AGPL grant.
 - Whether to stop the daily schedule in the workflow after the final deployment. The schedule runs the build against the live CMS and the live agenda.
 - Whether to download the six audio files. The build does not support `.m4a` today.
 - The final editorial switch (agenda, feed, closure articles). It is not part of this change.
