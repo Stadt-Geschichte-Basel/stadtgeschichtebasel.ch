@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { connect } from 'net';
 import { tmpdir } from 'os';
 import path from 'path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -19,6 +20,8 @@ beforeAll(async () => {
 	writeFileSync(path.join(root, 'blog', 'a-post.html'), 'post');
 	writeFileSync(path.join(root, '404.html'), 'not found page');
 	writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *');
+	writeFileSync(path.join(root, 'locked.txt'), 'secret');
+	chmodSync(path.join(root, 'locked.txt'), 0o000);
 	server = createBuildServer(root);
 	await new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(undefined)));
 	const { port } = /** @type {import('net').AddressInfo} */ (server.address());
@@ -59,5 +62,26 @@ describe('build server', () => {
 	it('sets the content type from the extension', async () => {
 		const response = await fetch(`${origin}/robots.txt`);
 		expect(response.headers.get('content-type')).toContain('text/plain');
+	});
+
+	it('answers an invalid request target with 400 and keeps running', async () => {
+		const { port } = /** @type {import('net').AddressInfo} */ (server.address());
+		const raw = await new Promise((resolve) => {
+			let data = '';
+			const socket = connect(port, '127.0.0.1', () =>
+				socket.write('GET //[ HTTP/1.1\r\nHost: x\r\n\r\n')
+			);
+			socket.on('data', (chunk) => (data += chunk));
+			socket.on('close', () => resolve(data));
+			socket.setTimeout(2000, () => socket.destroy());
+		});
+		expect(String(raw)).toContain('400');
+		expect((await fetch(`${origin}/blog`)).status).toBe(200);
+	});
+
+	it('answers an unreadable file with 500 and keeps running', async () => {
+		const response = await fetch(`${origin}/locked.txt`);
+		expect(response.status).toBe(500);
+		expect((await fetch(`${origin}/blog`)).status).toBe(200);
 	});
 });

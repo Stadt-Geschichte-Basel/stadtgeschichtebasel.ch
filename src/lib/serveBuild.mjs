@@ -61,7 +61,14 @@ export function resolveFile(root, urlPath) {
 export function createBuildServer(buildDir) {
 	const root = path.resolve(buildDir);
 	return createServer((request, response) => {
-		const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+		let pathname;
+		try {
+			({ pathname } = new URL(request.url ?? '/', 'http://localhost'));
+		} catch {
+			response.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+			response.end('Bad request');
+			return;
+		}
 		const file = resolveFile(root, pathname);
 		const notFound = path.join(root, '404.html');
 		const target = file ?? (existsSync(notFound) ? notFound : null);
@@ -71,10 +78,24 @@ export function createBuildServer(buildDir) {
 			response.end('Not found');
 			return;
 		}
-		response.writeHead(file ? 200 : 404, {
-			'content-type': contentTypes[path.extname(target)] ?? 'application/octet-stream'
+		const stream = createReadStream(target);
+		stream.on('error', () => {
+			// An unreadable file: answer with an error before the headers, else cut the connection
+			if (response.headersSent) {
+				response.destroy();
+			} else {
+				response.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
+				response.end('Cannot read file');
+			}
 		});
-		createReadStream(target).pipe(response);
+		// Release the file when the client disconnects during the transfer
+		response.on('close', () => stream.destroy());
+		stream.on('open', () => {
+			response.writeHead(file ? 200 : 404, {
+				'content-type': contentTypes[path.extname(target)] ?? 'application/octet-stream'
+			});
+			stream.pipe(response);
+		});
 	});
 }
 

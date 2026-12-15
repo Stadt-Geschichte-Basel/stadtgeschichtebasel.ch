@@ -10,7 +10,9 @@ import path from 'path';
  * - `sgb-portal-site-<commit>.tar.gz`: `build/`, the rendered website (only if `build/` exists)
  * - `MANIFEST.json` and `SHA256SUMS`: the commit, versions, counts and checksums
  * Run it after `pnpm run build`, on a clean checkout of the accepted tag. See docs/ARCHIVE.md.
- * Usage: node src/lib/archiveInputs.mjs
+ * The script stops before it writes any file if the Agendabasel export is not available or not usable.
+ * Pass --no-agenda if the build no longer reads the agenda.
+ * Usage: node src/lib/archiveInputs.mjs [--no-agenda]
  */
 
 const outDir = 'archive';
@@ -64,23 +66,38 @@ for (const dir of inputDirs) {
 	}
 }
 
+// The agenda is the only input that the build fetches at build time and that the bundle cannot read from the CMS.
+// Fetch and check it before any output is written, so that a failure keeps earlier outputs intact.
+const useAgenda = !process.argv.includes('--no-agenda');
+let agendaXml = '';
+if (useAgenda) {
+	try {
+		const response = await fetch(agendaUrl, { signal: AbortSignal.timeout(30_000) });
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		agendaXml = await response.text();
+		if (!agendaXml.includes('<kdz:exportActivities')) {
+			throw new Error('the response is not an Agendabasel export');
+		}
+	} catch (error) {
+		console.error(
+			`Could not save the Agendabasel export (${error.message}). Nothing was written. Retry, or pass --no-agenda if the build no longer reads the agenda.`
+		);
+		process.exit(1);
+	}
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 
 const commit = run('git', ['rev-parse', '--short=12', 'HEAD']);
 const dirty = run('git', ['status', '--porcelain', '--untracked-files=no']) !== '';
 if (dirty) console.warn('Warning: the working tree has uncommitted changes.');
 
-// The agenda is the only input that the build fetches at build time and that the bundle cannot read from the CMS
-let agendaSaved = false;
-try {
-	const response = await fetch(agendaUrl, { signal: AbortSignal.timeout(30_000) });
-	if (!response.ok) throw new Error(`HTTP ${response.status}`);
-	fs.writeFileSync(agendaFile, await response.text());
-	agendaSaved = true;
-} catch (error) {
-	console.warn(`Warning: could not save the Agendabasel export (${error.message}).`);
+if (useAgenda) {
+	fs.writeFileSync(agendaFile, agendaXml);
+} else {
 	fs.rmSync(agendaFile, { force: true });
 }
+const agendaSaved = useAgenda;
 
 const inputsArchive = path.join(outDir, `sgb-portal-inputs-${commit}.tar.gz`);
 pack(inputsArchive, [...inputDirs, ...(agendaSaved ? [agendaFile] : [])]);

@@ -172,7 +172,7 @@ AGENDA_XML_FILE=archive/agendabasel-export.xml pnpm run build:preserved
 Serve a build without dependencies and without the CMS:
 
 ```bash
-pnpm run serve:build build
+node src/lib/serveBuild.mjs build
 ```
 
 Preview the production build locally:

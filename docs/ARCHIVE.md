@@ -75,7 +75,7 @@ pnpm run build
 pnpm run archive:build
 ```
 
-`archive:build` writes these files to `archive/`. Git ignores the directory.
+`archive:build` fetches the Agendabasel export first. If the export is not available or not usable, the script stops with an error before it writes any file. Run `pnpm run archive:build -- --no-agenda` if the build no longer reads the agenda. The script then leaves the export out of the bundle. It writes these files to `archive/`. Git ignores the directory.
 
 | File                                | Content                                                                       |
 | ----------------------------------- | ----------------------------------------------------------------------------- |

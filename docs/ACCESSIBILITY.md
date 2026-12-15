@@ -6,7 +6,7 @@ The public statement is the page [Barrierefreiheitserklärung](https://stadtgesc
 
 `tests/accessibility.test.js` runs in CI with Playwright and axe-core (tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`).
 
-- Complete pages: home, volumes (`/baende`), blog list, one article, `/partner`, `/data-stories` and the statement page. Each page has no axe violation.
+- Complete pages: home, volumes (`/baende`), blog list, one article, `/partner`, `/data-stories` and the statement page. Each page has no axe violation, with one exception: the test skips the link around the `FDP_Screenshot.webp` image on the home page. This link has a known `link-name` violation, because the CMS image has no alternative text (see [Changes Needed in the CMS](#changes-needed-in-the-cms)). The test does not show that the complete home page is free of violations.
 - The same pages do not scroll horizontally at 320 CSS pixels. This is the width of a 400 % zoom on a 1280-pixel screen.
 - The skip link receives focus first and moves to `#page-content`.
 - On a 375-pixel screen, the hidden sidebar takes no focus. The menu dialog has a name. Escape closes it and returns the focus to the menu button.
