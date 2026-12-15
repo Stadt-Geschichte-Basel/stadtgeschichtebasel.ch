@@ -375,7 +375,7 @@ This project is built with modern web technologies:
 - **[FAQ](docs/FAQ.md)**: Frequently asked questions and answers
 - **[Architecture](docs/ARCHITECTURE.md)**: Technical architecture and design decisions
 - **[Archive](docs/ARCHIVE.md)**: Preservation, local serving and rebuild from preserved inputs
-- **[Accessibility](docs/ACCESSIBILITY.md)**: Tests, limits and CMS changes
+- **[Accessibility](docs/ACCESSIBILITY.md)**: Tests and known limits
 - **[Deployment](docs/DEPLOYMENT.md)**: GitHub Pages deployment (the cutover and rollback sections are historical)
 - **[Contributing Guidelines](CONTRIBUTING.md)**: How to contribute to this project
 - **[Code of Conduct](CODE_OF_CONDUCT.md)**: Our community guidelines
