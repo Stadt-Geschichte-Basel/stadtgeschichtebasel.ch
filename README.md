@@ -7,13 +7,24 @@ The open-source code of the digital portal of Stadt.Geschichte.Basel.
 [![GitHub stars](https://img.shields.io/github/stars/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch.svg)](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/stargazers)
 [![GitHub license](https://img.shields.io/github/license/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch.svg)](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/blob/main/LICENSE.md)
 
+## Archive and Reuse
+
+The project Stadt.Geschichte.Basel ends on 31 December 2026. This repository holds the final source of the portal. It has no maintenance or support commitment after that date.
+
+- **Cite:** use the concept DOI [10.5281/zenodo.25003657](https://doi.org/10.5281/zenodo.25003657) (see [Archive and citation](#archive-and-citation) and `CITATION.cff`).
+- **What the archive holds:** the Zenodo archive of a release holds source code only. The CMS content (Hypotheses), the media and the rendered website are separate. See [docs/ARCHIVE.md](docs/ARCHIVE.md).
+- **Serve the preserved website:** it needs only Node. No CMS is needed. See [Serve the Preserved Site](docs/ARCHIVE.md#serve-the-preserved-site).
+- **Rebuild:** use the tagged source and the preserved inputs. See [Rebuild From Preserved Inputs](docs/ARCHIVE.md#rebuild-from-preserved-inputs).
+- **External services:** the partner map, the data stories, six audio files and embedded videos need external services. See [External Services](docs/ARCHIVE.md#external-services).
+- **Accessibility:** see [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung).
+
 ## Overview
 
-Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a historical research project at the University of Basel in Switzerland, funded with over 9 million Swiss Francs from public and private sources, running from 2017 to 2026. It is a comprehensive digital and print project that aims to present the multifaceted history of Basel from its earliest beginnings to the present day. Visit [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch) to see how our digital portal brings Basel's history to life. This live site showcases the practical application of our open-source code, offering an interactive experience of Basel's rich heritage.
+Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a historical research project at the University of Basel in Switzerland, funded with over 9 million Swiss Francs from public and private sources, which ran from 2017 to 2026. It is a comprehensive digital and print project that aims to present the multifaceted history of Basel from its earliest beginnings to the present day. Visit [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch) to see how our digital portal brings Basel's history to life. The live site shows the practical application of this code until the end of 2026.
 
-[Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/) seeks to bridge research gaps and present historical findings in accessible formats. Our project encompasses an [extensive nine-volume book series](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html), an overview volume, a digital portal, and a digital platform for research data. Hosted at the University of Basel, this project aims to make historical research and insights accessible to scholars and the public like never before.
+[Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/) seeks to bridge research gaps and present historical findings in accessible formats. Our project encompasses an [extensive nine-volume book series](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html), an overview volume, a digital portal, and a digital platform for research data. The project made historical research and insights accessible to scholars and the public.
 
-This project is the open-source code of the digital portal of Stadt.Geschichte.Basel. It is a static website built with [SvelteKit](https://kit.svelte.dev/) and hosted on [GitHub Pages](https://docs.github.com/en/pages). It uses [hypotheses.org](https://sgb.hypotheses.org/) as CMS and consumes data from [Agendabasel](https://agendabasel.ch/) for the agenda.
+This project is the open-source code of the digital portal of Stadt.Geschichte.Basel. It is a static website built with [SvelteKit](https://kit.svelte.dev/) and hosted on [GitHub Pages](https://docs.github.com/en/pages). It uses [hypotheses.org](https://sgb.hypotheses.org/) as CMS and reads the agenda from [Agendabasel](https://agendabasel.ch/) at build time.
 
 The digital platform for research data can be found at [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/). The source code for the digital platform can be found [here](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch).
 
@@ -21,7 +32,7 @@ The digital platform for research data can be found at [forschung.stadtgeschicht
 
 - **Fast Static Website**: The website is built with SvelteKit, providing a fast and responsive user experience.
 - **Interactive Features**: The website includes an interactive map and agenda.
-- **Accessibility-Focused Design**: Ensuring inclusivity for all users by complying with WCAG standards and observing neurodiversity design guidelines. More at our [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung/).
+- **Accessibility Testing**: Automated axe-core tests (WCAG 2.2 AA as the target) and keyboard checks cover representative pages. The project does not claim conformity. See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung/).
 
 ![Lighthouse Score](/assets/images/pagespeed-insights.svg)
 
@@ -31,11 +42,11 @@ The digital platform for research data can be found at [forschung.stadtgeschicht
 
 Before you begin, ensure you have the following installed on your system:
 
-- **Node.js**: Version 20 or 24 (required by the project engines configuration)
+- **Node.js**: Version 22 (tested in CI and set in `.nvmrc`). The engines field allows Node 20 to 24.
   - Download from [nodejs.org](https://nodejs.org/)
   - Check your version: `node --version`
-- **pnpm**: Version 9 or higher (package manager)
-  - Install globally: `npm install -g pnpm@9`
+- **pnpm**: Version 9.15.9 (set in `packageManager`)
+  - Install globally: `npm install -g pnpm@9.15.9`
   - Check your version: `pnpm --version`
 - **Git**: For version control
   - Download from [git-scm.com](https://git-scm.com/)
@@ -54,7 +65,7 @@ Before you begin, ensure you have the following installed on your system:
    Use the package manager [pnpm](https://pnpm.io/installation) to install all dependencies.
 
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    ```
 
 3. **Download content from CMS**
@@ -150,10 +161,18 @@ Check the critical, sitemap and legacy URLs of a deployed site (see [Deployment]
 pnpm run audit:deployment [baseURL]
 ```
 
-Optimize the build with [Jampack](https://jampack.divriots.com/) for production:
+`pnpm run build` also runs [Jampack](https://jampack.divriots.com/) (`postbuild`) on the build.
+
+Build from preserved CMS inputs, without the CMS download (see [docs/ARCHIVE.md](docs/ARCHIVE.md)):
 
 ```bash
-rm -Rf build/_jampack/ && pnpm run postbuild # FIXME: Quick fix to make jampack work
+AGENDA_XML_FILE=archive/agendabasel-export.xml pnpm run build:preserved
+```
+
+Serve a build without dependencies and without the CMS:
+
+```bash
+pnpm run serve:build build
 ```
 
 Preview the production build locally:
@@ -293,8 +312,8 @@ pnpm run dev -- --port 3000
 
 1. Clean install dependencies:
    ```bash
-   rm -rf node_modules pnpm-lock.yaml
-   pnpm install
+   rm -rf node_modules
+   pnpm install --frozen-lockfile
    ```
 2. Re-download CMS content:
    ```bash
@@ -328,24 +347,12 @@ pnpm run postbuild
 
 **Issue**: Errors related to incompatible Node.js version
 
-**Solution**: Ensure you're using Node.js version 20 or 24. Use [nvm](https://github.com/nvm-sh/nvm) to manage versions:
+**Solution**: Use Node.js version 22. Use [nvm](https://github.com/nvm-sh/nvm) to manage versions:
 
 ```bash
-nvm install 20
-nvm use 20
+nvm install 22
+nvm use 22
 ```
-
-### Getting Help
-
-If you encounter issues not covered here:
-
-1. Check existing [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
-2. Search [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions)
-3. Create a new issue with:
-   - Clear description of the problem
-   - Steps to reproduce
-   - Your environment (OS, Node version, pnpm version)
-   - Relevant error messages or logs
 
 ## Technology Stack
 
@@ -366,26 +373,17 @@ This project is built with modern web technologies:
 
 - **[FAQ](docs/FAQ.md)**: Frequently asked questions and answers
 - **[Architecture](docs/ARCHITECTURE.md)**: Technical architecture and design decisions
-- **[Deployment](docs/DEPLOYMENT.md)**: Deployment to GitHub Pages, cutover and rollback
+- **[Archive](docs/ARCHIVE.md)**: Preservation, local serving and rebuild from preserved inputs
+- **[Accessibility](docs/ACCESSIBILITY.md)**: Tests, limits and CMS changes
+- **[Deployment](docs/DEPLOYMENT.md)**: GitHub Pages deployment (the cutover and rollback sections are historical)
 - **[Contributing Guidelines](CONTRIBUTING.md)**: How to contribute to this project
 - **[Code of Conduct](CODE_OF_CONDUCT.md)**: Our community guidelines
 - **[Security Policy](SECURITY.md)**: How to report security vulnerabilities
 - **[Changelog](CHANGELOG.md)**: Project version history
 
-## Support
+## Support and Contributions
 
-This project is maintained by [@Stadt-Geschichte-Basel](https://github.com/Stadt-Geschichte-Basel). Please understand that we won't be able to provide individual support via email. We believe that help is much more valuable if it's shared publicly, so that more people can benefit from it.
-
-| Type                                  | Platforms                                                                                           |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 🚨 **Bug Reports**                    | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)    |
-| 🎁 **Feature Requests**               | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)    |
-| 🛡 **Report a security vulnerability** | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)    |
-| 💬 **General Questions**              | [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions) |
-
-## Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests to us.
+The project ends on 31 December 2026. After that date, nobody maintains this repository. The project gives no support and reviews no issues or pull requests. Contact for questions about the project: info@stadtgeschichtebasel.ch (expected to work until the end of 2031). Report a security issue as described in [SECURITY.md](SECURITY.md). You may fork the code under its licence.
 
 ## Archive and citation
 
@@ -396,13 +394,12 @@ Cite the software with the concept DOI [10.5281/zenodo.25003657](https://doi.org
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25003657.svg)](https://doi.org/10.5281/zenodo.25003657)
 [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch)
 
-The project ends on 31 December 2026. This software has no maintenance or support commitment after that date.
-
 ### Rights
 
 - Code: GNU Affero General Public License v3.0.
-- Fonts: `static/fonts` holds Euclid Circular B. This font has a commercial licence. The right to pass on these files is not clear. Do not reuse them without your own licence.
+- Fonts: `static/fonts` holds Euclid Circular B. The project holds a licence for this commercial font. The licence does not pass to third parties. Third parties need their own licence for Euclid Circular B. Remove or replace the font files before you reuse the code.
 - Content: texts and images from the blog belong to their authors and rights holders. They are not part of the AGPL grant.
+- Dependencies: build-time packages in `devDependencies` have open audit findings. See [SECURITY.md](SECURITY.md).
 
 ## Versioning
 

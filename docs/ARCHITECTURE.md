@@ -24,7 +24,7 @@ stadtgeschichtebasel.ch is a static site generator (SSG) application built with 
 - **Headless CMS**: Content managed separately from the presentation layer
 - **JAMstack Architecture**: JavaScript, APIs, and Markup
 - **Progressive Enhancement**: Works without JavaScript, enhanced with JS
-- **Accessibility-First**: WCAG 2.1 AA compliant
+- **Accessibility Testing**: automated tests with WCAG 2.2 AA as the target (see [Accessibility](ACCESSIBILITY.md))
 
 ## Architecture Principles
 
@@ -68,14 +68,14 @@ stadtgeschichtebasel.ch is a static site generator (SSG) application built with 
   - Static adapter for SSG
   - File-based routing
   - Server-side rendering capabilities
-- **[Svelte](https://svelte.dev/)** (v4.x): UI component framework
+- **[Svelte](https://svelte.dev/)** (v5.x): UI component framework
   - Compile-time optimization
   - Reactive declarations
   - Component scoped styles
 
 ### Build Tools
 
-- **[Vite](https://vitejs.dev/)** (v5.x): Development server and build tool
+- **[Vite](https://vitejs.dev/)** (v6.x): Development server and build tool
   - Fast HMR (Hot Module Replacement)
   - Optimized production builds
   - Plugin ecosystem
@@ -419,9 +419,9 @@ SvelteKit automatically:
 
 ## Accessibility Implementation
 
-### WCAG 2.1 AA Compliance
+### Accessibility
 
-The project implements:
+The target is WCAG 2.2 level AA. The project does not claim conformity. See [Accessibility](ACCESSIBILITY.md) for the tests and the known limits. The code has:
 
 1. **Semantic HTML**
    - Proper heading hierarchy

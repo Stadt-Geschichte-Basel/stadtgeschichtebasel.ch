@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/compare/v1.0.0-rc.1...HEAD)
 
+### Added
+
+- `docs/ARCHIVE.md`: components, external services, preservation, local serving and rebuild from preserved inputs
+- `docs/ACCESSIBILITY.md`: tests, known limits and the CMS changes that the editors must make
+- `AGENDA_XML_FILE` to build with a saved Agendabasel export. The live build is unchanged.
+- `pnpm run archive:build`, `pnpm run build:preserved` and `pnpm run serve:build`
+- `tests/accessibility.test.js`: axe, keyboard and 320 pixel tests for representative pages
+
+### Changed
+
+- Name the partner selector. List all partners below the map.
+- Hide the sidebar on small screens, so that its links no longer take focus.
+- Name the navigation drawer. Return the focus to the menu button when it closes.
+- Give each data story frame the title of its story.
+- Document the Euclid Circular B decision: the project holds a licence. Third parties need their own licence.
+- Remove support statements that conflict with the project end. Align the Node and pnpm versions and the accessibility description with the tests.
+- Ignore `.claude/worktrees` in lint.
+
+### Known limits
+
+- The build does not download the six Radio X audio files. They stay on Hypotheses.
+- The data stories are external ArcGIS StoryMaps pages.
+- `pnpm run check` reports 58 type errors, as on `v1.0.0-rc.1`.
+
 ## [1.0.0-rc.1](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/releases/tag/v1.0.0-rc.1) - 2026-12-09
 
 First release candidate. It prepares the long-term archiving of the source code.
@@ -25,7 +49,7 @@ First release candidate. It prepares the long-term archiving of the source code.
 ### Known limits
 
 - The archive holds source code only. It does not hold the rendered site, the CMS, or the Hypotheses content.
-- The repository tracks the font Euclid Circular B (`static/fonts`). The right to pass on these files is not clear.
+- The repository tracks the font Euclid Circular B (`static/fonts`). The right to pass on these files was not clear at that time. The Unreleased section records the later decision.
 - Open dependency alerts remain. See the release notes.
 
 ### Initial feature set

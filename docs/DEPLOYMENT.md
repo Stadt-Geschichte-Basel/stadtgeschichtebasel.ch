@@ -2,6 +2,8 @@
 
 The CI workflow deploys the site to GitHub Pages. Before [#222](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/222), the workflow published the site to Cloudflare Pages. The workflow no longer publishes to Cloudflare Pages. The DNS cutover is done. On 14 December 2026, the `A` records of `stadtgeschichtebasel.ch` pointed to GitHub Pages, `www` was a `CNAME` to `stadt-geschichte-basel.github.io`, and the response header was `server: GitHub.com`. Cloudflare Pages keeps its last deployment.
 
+> **Final state:** GitHub Pages serves the site from the `deploy` job. The sections [Cutover](#cutover) and [Rollback](#rollback) are the historical record of the move from Cloudflare Pages. Do not use them as current instructions. For preservation and local serving, see [Archive](ARCHIVE.md).
+
 ## Table of Contents
 
 - [Workflow](#workflow)
@@ -87,7 +89,7 @@ The report also shows the host that served the site: GitHub Pages or Cloudflare.
 
 ## Cutover
 
-The cutover moved `stadtgeschichtebasel.ch` and `www.stadtgeschichtebasel.ch` to GitHub Pages. This section is the record of the procedure. The DNS zone stays on Cloudflare. The records for GitHub Pages use the proxy status "DNS only", so that GitHub can issue the certificate for HTTPS.
+_Historical record._ The cutover moved `stadtgeschichtebasel.ch` and `www.stadtgeschichtebasel.ch` to GitHub Pages. This section is the record of the procedure. The DNS zone stays on Cloudflare. The records for GitHub Pages use the proxy status "DNS only", so that GitHub can issue the certificate for HTTPS.
 
 You need:
 
@@ -149,7 +151,7 @@ The organization has already verified the domain `stadtgeschichtebasel.ch` for G
 
 ## Rollback
 
-Cloudflare Pages keeps its last deployment from before the merge of #222. A rollback to Cloudflare Pages thus shows old content.
+_Historical record._ Cloudflare Pages keeps its last deployment from before the merge of #222. A rollback to Cloudflare Pages thus shows old content.
 
 1. In Cloudflare, delete the `A` and `AAAA` records for `stadtgeschichtebasel.ch`.
 2. Add the records that you wrote down before the cutover. Set the proxy status to "Proxied".

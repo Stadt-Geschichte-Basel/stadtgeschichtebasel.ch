@@ -1,6 +1,8 @@
 # Contributing to stadtgeschichtebasel.ch
 
-Thank you for your interest in contributing to Stadt.Geschichte.Basel's digital portal! We welcome contributions from the community and are grateful for your support.
+> **Status:** The project Stadt.Geschichte.Basel ends on 31 December 2026. After that date, nobody maintains this repository, reviews pull requests or answers issues. This guide describes the workflow of the project period. Fork the code if you want to continue it.
+
+Thank you for your interest in contributing to Stadt.Geschichte.Basel's digital portal.
 
 ## Table of Contents
 
@@ -39,7 +41,7 @@ When contributing to this repository, please first discuss the change you wish t
 - **For bug fixes**: Open an issue describing the bug
 - **For new features**: Open a feature request issue to discuss the proposal
 - **For documentation**: Small fixes can be submitted directly; larger changes should be discussed first
-- **For other changes**: Contact the maintainers via [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions)
+- **For other changes**: Open an issue
 
 This helps avoid duplicate work and ensures your contribution aligns with the project's goals.
 
@@ -87,7 +89,7 @@ When creating Svelte components:
 2. Keep components focused and single-purpose
 3. Use TypeScript for type safety when appropriate
 4. Document complex components with JSDoc comments
-5. Ensure components are accessible (WCAG 2.1 AA compliant)
+5. Ensure components are accessible (target: WCAG 2.2 AA). Run `pnpm run test`, which includes `tests/accessibility.test.js`
 
 ### Testing
 
@@ -258,9 +260,8 @@ Use the [feature request template](https://github.com/Stadt-Geschichte-Basel/sta
 If you have questions or need help:
 
 - Check the [README.md](README.md) for documentation
-- Search [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions)
-- Open a new discussion for general questions
-- Contact the maintainers: [@maehr](https://github.com/maehr)
+- Search the existing [issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
+- Read [docs/ARCHIVE.md](docs/ARCHIVE.md) for the final state of the project
 
 ## Versioning
 

@@ -82,6 +82,8 @@ test.describe('Mobile navigation', () => {
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByRole('link', { name: 'Startseite' })).toBeFocused();
 
+		// Wait for the opening transition, so that axe reads the final colors
+		await page.waitForTimeout(500);
 		const results = await new AxeBuilder({ page })
 			.include('[role="dialog"]')
 			.withTags(wcagTags)
@@ -112,9 +114,10 @@ test.describe('Partner page', () => {
 
 	test('The selector has a name and the list repeats the map', async ({ page }) => {
 		await page.goto('/partner');
+		// The selector is part of the map, which loads its style from swisstopo
 		await expect(
 			page.getByRole('combobox', { name: 'Partner auf der Karte anzeigen' })
-		).toBeVisible();
+		).toBeVisible({ timeout: 20_000 });
 
 		const list = page.getByRole('region', { name: 'Liste aller Partner' });
 		const items = list.getByRole('listitem');
