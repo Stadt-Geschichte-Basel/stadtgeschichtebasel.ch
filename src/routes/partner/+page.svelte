@@ -71,7 +71,15 @@
 
 <Head title="Partner | Alle Kooperationspartner*innen von {config.title}" />
 
-<section class="h-screen w-full">
+<h1 class="sr-only">Kooperationspartner*innen</h1>
+
+<a
+	href="#partnerliste"
+	class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded focus:bg-white focus:p-2 focus:shadow-md"
+	>Zur Liste aller Partner springen</a
+>
+
+<section class="h-screen w-full" aria-label="Karte der Kooperationspartner">
 	<MapLibre
 		style="https://vectortiles.geo.admin.ch/styles/ch.swisstopo.lightbasemap.vt/style.json"
 		class="h-full w-full"
@@ -85,7 +93,12 @@
 		bind:map
 	>
 		<Control position="top-left">
-			<select class="rounded bg-white p-2 text-xl shadow-md" on:change={handleSelectChange}>
+			<label class="sr-only" for="partner-select">Partner auf der Karte anzeigen</label>
+			<select
+				id="partner-select"
+				class="rounded bg-white p-2 text-xl shadow-md"
+				on:change={handleSelectChange}
+			>
 				<option value="">Springe zu ...</option>
 				{#each features as feature}
 					<option value={feature.label}>{truncateString(feature.name)}</option>
@@ -172,4 +185,23 @@
 			</SymbolLayer>
 		</GeoJSON>
 	</MapLibre>
+</section>
+
+<section
+	id="partnerliste"
+	class="mx-auto max-w-screen-xl bg-white p-4"
+	aria-labelledby="partnerliste-titel"
+>
+	<h2 id="partnerliste-titel" class="h2">Liste aller Partner</h2>
+	<p>Diese Liste enthält dieselben Angaben wie die Karte.</p>
+	<ul class="list-none p-0">
+		{#each features as feature}
+			<li class="py-2">
+				<a href={feature.properties.website} class="anchor font-bold" rel="noopener nofollow"
+					>{feature.name.trim()}</a
+				><br />
+				<span>{feature.properties.address}</span>
+			</li>
+		{/each}
+	</ul>
 </section>

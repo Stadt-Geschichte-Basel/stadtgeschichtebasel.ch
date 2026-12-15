@@ -1,5 +1,5 @@
 <script>
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/stores';
 	import Navigation from '$lib/components/Navigation.svelte';
 	import ProjectNotice from '$lib/components/ProjectNotice.svelte';
@@ -14,12 +14,35 @@
 	import '../app.postcss';
 	initializeStores();
 	const drawerStore = getDrawerStore();
+	/**
+	 * The element that opened the navigation drawer. The drawer returns the focus to it on close.
+	 * @type {Element | null}
+	 */
+	let drawerTrigger = null;
+	let drawerWasOpen = false;
 	function drawerOpen() {
+		drawerTrigger = document.activeElement;
 		const /** @type {import('@skeletonlabs/skeleton').DrawerSettings} */ drawerSettings = {
-				id: 'sidebar'
+				id: 'sidebar',
+				labelledby: 'drawer-title'
 			};
 		drawerStore.open(drawerSettings);
 	}
+	// A link in the drawer starts a navigation, which sets the focus itself
+	beforeNavigate(() => {
+		drawerTrigger = null;
+	});
+	drawerStore.subscribe((state) => {
+		if (drawerWasOpen && !state.open) {
+			const trigger = drawerTrigger;
+			drawerTrigger = null;
+			// Wait one task, so that beforeNavigate can clear the trigger when a link closed the drawer
+			setTimeout(() => {
+				if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+			});
+		}
+		drawerWasOpen = state.open;
+	});
 	/** @type {Array<{label: string, href: string, external?: boolean}>} */
 	const footerLinks = [
 		{ label: 'Datenschutz', href: '/datenschutzerklaerung' },
@@ -28,7 +51,6 @@
 		{ label: 'Forschung', href: 'https://forschung.stadtgeschichtebasel.ch/', external: true },
 		{ label: 'Open Access', href: config.openAccessUrl, external: true }
 	];
-	$: classesPageContentPartner = $page.url.pathname === '/partner' ? 'overflow-hidden' : '';
 	$: classesPageFooterPartner = $page.url.pathname === '/partner' ? 'hidden' : '';
 	$: classesPageFooterDataStories = $page.url.pathname.startsWith('/data-stories') ? 'hidden' : '';
 	afterNavigate((params) => {
@@ -43,13 +65,14 @@
 </script>
 
 <Drawer width="w-64">
+	<h2 id="drawer-title" class="sr-only">Menü</h2>
 	<Navigation />
 </Drawer>
 
 <AppShell
-	slotSidebarLeft="bg-surface-50 dark:bg-surface-900 border-t border-surface-500/10 w-0 lg:w-64"
+	slotSidebarLeft="bg-surface-50 dark:bg-surface-900 border-t border-surface-500/10 hidden lg:block lg:w-64"
 	slotPageFooter="bg-white {classesPageFooterPartner} {classesPageFooterDataStories}"
-	slotPageContent="bg-white dark:bg-surface-900 border-t border-surface-500/10 {classesPageContentPartner}"
+	slotPageContent="bg-white dark:bg-surface-900 border-t border-surface-500/10"
 	scrollbarGutter="auto"
 >
 	<svelte:fragment slot="header">
@@ -65,7 +88,7 @@
 					<button
 						class="btn btn-sm mr-4 lg:hidden"
 						on:click={drawerOpen}
-						aria-label="Open navigation menu"
+						aria-label="Navigationsmenü öffnen"
 					>
 						<span>
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-8 fill-white"
@@ -76,7 +99,7 @@
 						</span>
 					</button>
 					<div class="h-12">
-						<a href="/" class="cursor-pointer" aria-label="Home">
+						<a href="/" class="cursor-pointer" aria-label="Startseite">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
 								class="h-full fill-white"
