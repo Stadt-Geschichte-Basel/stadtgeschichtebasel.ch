@@ -75,15 +75,24 @@ function getUniqueOwners(activities) {
  */
 async function getActivities() {
 	try {
-		const response = await fetch('https://agendabasel.ch/xmlexport/kzexport-basel.xml');
+		// A rebuild from preserved inputs reads a saved copy of the export (see docs/ARCHIVE.md).
+		// Without the variable, the build fetches the live export, as before.
+		const snapshotFile = process.env.AGENDA_XML_FILE;
+		let xml;
 
-		// Check if the response is OK (status 200-299)
-		if (!response.ok) {
-			throw new Error(`Failed to fetch data: ${response.status} ${response.statusText}`);
+		if (snapshotFile) {
+			xml = await fs.readFile(snapshotFile, 'utf8');
+		} else {
+			const response = await fetch('https://agendabasel.ch/xmlexport/kzexport-basel.xml');
+
+			// Check if the response is OK (status 200-299)
+			if (!response.ok) {
+				throw new Error(`Failed to fetch data: ${response.status} ${response.statusText}`);
+			}
+
+			// Parse the response as text
+			xml = await response.text();
 		}
-
-		// Parse the response as text
-		const xml = await response.text();
 
 		// Check if the response is empty
 		if (!xml || xml.trim() === '') {
@@ -97,17 +106,20 @@ async function getActivities() {
 			throw new Error(`Failed to parse XML response. Original error: ${parseError.message}`);
 		}
 
-		// Extract the ExportFileLastUpdate
-		const exportLastUpdateStr = data['kdz:exportActivities']['ExportFileLastUpdate'][0];
-		const exportLastUpdate = new Date(exportLastUpdateStr);
-		const now = new Date();
+		// A saved copy is old by design, so only a live export must be recent
+		if (!snapshotFile) {
+			// Extract the ExportFileLastUpdate
+			const exportLastUpdateStr = data['kdz:exportActivities']['ExportFileLastUpdate'][0];
+			const exportLastUpdate = new Date(exportLastUpdateStr);
+			const now = new Date();
 
-		// Calculate the time difference in days
-		const timeDiff = (now - exportLastUpdate) / (1000 * 60 * 60 * 24); // Convert milliseconds to days
+			// Calculate the time difference in days
+			const timeDiff = (now - exportLastUpdate) / (1000 * 60 * 60 * 24); // Convert milliseconds to days
 
-		// If older than 14 days, throw an error
-		if (timeDiff > 14) {
-			throw new Error('The export file is older than 2 weeks.');
+			// If older than 14 days, throw an error
+			if (timeDiff > 14) {
+				throw new Error('The export file is older than 2 weeks.');
+			}
 		}
 
 		const activities = data['kdz:exportActivities']['Activities'][0]['Activity'];

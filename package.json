@@ -38,6 +38,9 @@
 		"prepare": "svelte-kit sync && husky install",
 		"prebuild": "node ./src/lib/downloadPostsPagesAssets.mjs",
 		"postbuild": "jampack ./build",
+		"build:preserved": "vite build && pnpm run postbuild",
+		"serve:build": "node ./src/lib/serveBuild.mjs",
+		"archive:build": "node ./src/lib/archiveInputs.mjs",
 		"audit:build": "node ./src/lib/auditBuild.mjs",
 		"audit:deployment": "node ./src/lib/auditDeployment.mjs",
 		"clean": "rm -Rf static/files/* && touch static/files/.gitkeep && rm -Rf src/pages/* && touch src/pages/.gitkeep && rm -Rf src/posts/* && touch src/posts/.gitkeep"
