@@ -261,7 +261,7 @@ If you have questions or need help:
 
 - Check the [README.md](README.md) for documentation
 - Search the existing [issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
-- Read [docs/ARCHIVE.md](docs/ARCHIVE.md) for the final state of the project
+- Read [ARCHIVE.md](ARCHIVE.md) for the final state of the project
 
 ## Versioning
 

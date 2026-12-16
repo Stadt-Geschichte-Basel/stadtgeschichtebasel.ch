@@ -2,7 +2,7 @@
 
 The CI workflow deploys the site to GitHub Pages. Before [#222](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/222), the workflow published the site to Cloudflare Pages. The workflow no longer publishes to Cloudflare Pages. The DNS cutover is done. On 14 December 2026, the `A` records of `stadtgeschichtebasel.ch` pointed to GitHub Pages, `www` was a `CNAME` to `stadt-geschichte-basel.github.io`, and the response header was `server: GitHub.com`. Cloudflare Pages keeps its last deployment.
 
-> **Final state:** GitHub Pages serves the site from the `deploy` job. The sections [Cutover](#cutover) and [Rollback](#rollback) are the historical record of the move from Cloudflare Pages. Do not use them as current instructions. For preservation and local serving, see [Archive](ARCHIVE.md).
+> **Final state:** GitHub Pages serves the site from the `deploy` job. The sections [Cutover](#cutover) and [Rollback](#rollback) are the historical record of the move from Cloudflare Pages. Do not use them as current instructions. For preservation and local serving, see [Archive](../ARCHIVE.md).
 
 ## Table of Contents
 

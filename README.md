@@ -12,11 +12,12 @@ The open-source code of the digital portal of Stadt.Geschichte.Basel.
 The project Stadt.Geschichte.Basel ends on 31 December 2026. This repository holds the final source of the portal. It has no maintenance or support commitment after that date.
 
 - **Cite:** use the concept DOI [10.5281/zenodo.25003657](https://doi.org/10.5281/zenodo.25003657) (see [Archive and citation](#archive-and-citation) and `CITATION.cff`).
-- **What the archive holds:** the Zenodo archive of a release holds source code only. The CMS content (Hypotheses), the media and the rendered website are separate. See [docs/ARCHIVE.md](docs/ARCHIVE.md).
-- **Release files:** the workflow `Archive` builds the complete rendered website (with all PDFs) and its CMS inputs in CI. It runs when a final release is published and attaches them to that release. See [Preserve the Accepted Build](docs/ARCHIVE.md#preserve-the-accepted-build).
-- **Serve the preserved website:** it needs only Node. No CMS is needed. See [Serve the Preserved Site](docs/ARCHIVE.md#serve-the-preserved-site).
-- **Rebuild:** use the tagged source and the preserved inputs. See [Rebuild From Preserved Inputs](docs/ARCHIVE.md#rebuild-from-preserved-inputs).
-- **External services:** the partner map, the data stories, six audio files and embedded videos need external services. See [External Services](docs/ARCHIVE.md#external-services).
+- **Source archive:** the GitHub–Zenodo integration archives the source code of each release. This does not change. The source archive holds no CMS content (Hypotheses), media or rendered website. See [ARCHIVE.md](ARCHIVE.md).
+- **Website archive:** the workflow `Archive` builds `sgb-portal-archive.tar.gz` in CI when a final release is published. It holds the complete rendered website (with all PDFs), the CMS inputs and the Agendabasel export that the build used. The workflow attaches the archive and its `.sha256` file to that release. See [Create the website archive](ARCHIVE.md#create-the-website-archive).
+- **Zenodo deposit:** at project closure, the project team deposits the website archive by hand in one collective Zenodo record, together with the website archives of the research platform and the documentation. The website archive gets no DOI of its own. See [Zenodo and long-term deposit](ARCHIVE.md#zenodo-and-long-term-deposit).
+- **Serve the preserved website:** it needs only Node. No CMS is needed. See [Serve a preserved site](ARCHIVE.md#serve-a-preserved-site).
+- **Rebuild:** use the tagged source and the inputs in the website archive. See [Rebuild from preserved inputs](ARCHIVE.md#rebuild-from-preserved-inputs).
+- **External services:** the partner map, the data stories, six audio files and embedded videos need external services. See [External dependencies](ARCHIVE.md#external-dependencies).
 - **Accessibility:** see [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung).
 
 ## Overview
@@ -164,7 +165,7 @@ pnpm run audit:deployment [baseURL]
 
 `pnpm run build` also runs [Jampack](https://jampack.divriots.com/) (`postbuild`) on the build.
 
-Build from preserved CMS inputs, without the CMS download (see [docs/ARCHIVE.md](docs/ARCHIVE.md)):
+Build from preserved CMS inputs, without the CMS download (see [ARCHIVE.md](ARCHIVE.md)):
 
 ```bash
 AGENDA_XML_FILE=archive/agendabasel-export.xml pnpm run build:preserved
@@ -374,7 +375,7 @@ This project is built with modern web technologies:
 
 - **[FAQ](docs/FAQ.md)**: Frequently asked questions and answers
 - **[Architecture](docs/ARCHITECTURE.md)**: Technical architecture and design decisions
-- **[Archive](docs/ARCHIVE.md)**: Preservation, local serving and rebuild from preserved inputs
+- **[Archive](ARCHIVE.md)**: Website archive, local serving and rebuild from preserved inputs
 - **[Accessibility](docs/ACCESSIBILITY.md)**: Tests and known limits
 - **[Deployment](docs/DEPLOYMENT.md)**: GitHub Pages deployment (the cutover and rollback sections are historical)
 - **[Contributing Guidelines](CONTRIBUTING.md)**: How to contribute to this project
@@ -388,7 +389,7 @@ The project ends on 31 December 2026. After that date, nobody maintains this rep
 
 ## Archive and citation
 
-This repository holds the source code of the portal. The Zenodo archive of a tagged release holds source code only. It does not hold the rendered website, the content management system, the Hypotheses blog content, or the research data.
+This repository holds the source code of the portal. The Zenodo archive of a tagged release holds source code only. It does not hold the rendered website, the content management system, the Hypotheses blog content, or the research data. The website archive `sgb-portal-archive.tar.gz` holds the rendered website and the CMS content. It is attached to the GitHub release. At project closure, it goes into one collective Zenodo record without a DOI of its own (see [ARCHIVE.md](ARCHIVE.md#zenodo-and-long-term-deposit)).
 
 Cite the software with the concept DOI [10.5281/zenodo.25003657](https://doi.org/10.5281/zenodo.25003657). Cite a specific release with its version DOI. The release v1.0.0-rc.1 has the version DOI [10.5281/zenodo.25003658](https://doi.org/10.5281/zenodo.25003658). See `CITATION.cff`.
 

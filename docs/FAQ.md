@@ -68,7 +68,7 @@ First builds are slower; subsequent builds use caching to speed up the process.
 
 ### Can I rebuild the site if the CMS is gone?
 
-Yes, if you have the preserved input bundle. See [Rebuild From Preserved Inputs](ARCHIVE.md#rebuild-from-preserved-inputs). Without the bundle, you cannot rebuild the content.
+Yes, if you have the website archive `sgb-portal-archive.tar.gz`. See [Rebuild from preserved inputs](../ARCHIVE.md#rebuild-from-preserved-inputs). Without the website archive, you cannot rebuild the content.
 
 ### Can I run this project without the CMS content?
 
@@ -140,7 +140,7 @@ No. Content is managed through the CMS and downloaded during the prebuild step. 
 
 ### What happens if the CMS is down?
 
-The prebuild script will fail. Since the site is static, the existing deployed version remains accessible. To rebuild without the CMS, use preserved inputs (see [Archive](ARCHIVE.md)).
+The prebuild script will fail. Since the site is static, the existing deployed version remains accessible. To rebuild without the CMS, use preserved inputs (see [Archive](../ARCHIVE.md)).
 
 ## Deployment Questions
 
@@ -302,4 +302,4 @@ The repository has no record of a screen reader test.
 
 ## Still Have Questions?
 
-Read the [README.md](../README.md), [Archive](ARCHIVE.md) and the existing [issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues). The project ends on 31 December 2026. After that date, the project gives no support. For a security issue, follow [SECURITY.md](../SECURITY.md).
+Read the [README.md](../README.md), [Archive](../ARCHIVE.md) and the existing [issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues). The project ends on 31 December 2026. After that date, the project gives no support. For a security issue, follow [SECURITY.md](../SECURITY.md).
