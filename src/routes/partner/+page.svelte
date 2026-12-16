@@ -42,31 +42,23 @@
 		}
 	}
 
-	let maxLength = 0; // default maxLength
+	// German labels for the map and its controls, because the page language is German
+	const mapLocale = {
+		'Map.Title': 'Karte der Kooperationspartner',
+		'NavigationControl.ZoomIn': 'Vergrössern',
+		'NavigationControl.ZoomOut': 'Verkleinern',
+		'NavigationControl.ResetBearing':
+			'Ziehen, um die Karte zu drehen. Klicken, um nach Norden auszurichten',
+		'AttributionControl.ToggleAttribution': 'Quellenangaben ein- oder ausblenden',
+		'Popup.Close': 'Popup schliessen'
+	};
 
 	onMount(() => {
-		if (window.innerWidth <= 360) {
-			maxLength = 15;
-		} else if (window.innerWidth <= 640) {
-			maxLength = 20;
-		} else if (window.innerWidth <= 768) {
-			maxLength = 25;
-		} else {
-			maxLength = 99;
-		}
 		let img = new Image(26, 34);
 		img.onload = () => map.addImage('marker', img);
 		img.onerror = () => console.error('Failed to load map marker image.');
 		img.src = svg;
 	});
-
-	function truncateString(str) {
-		if (str.length > maxLength) {
-			return str.slice(0, maxLength) + '...';
-		} else {
-			return str;
-		}
-	}
 </script>
 
 <Head title="Partner | Alle Kooperationspartner*innen von {config.title}" />
@@ -90,18 +82,19 @@
 			[5.94, 45.81],
 			[10.51, 47.81]
 		]}
+		locale={mapLocale}
 		bind:map
 	>
 		<Control position="top-left">
 			<label class="sr-only" for="partner-select">Partner auf der Karte anzeigen</label>
 			<select
 				id="partner-select"
-				class="rounded bg-white p-2 text-xl shadow-md"
+				class="max-w-[calc(100vw-5rem)] rounded bg-white p-2 text-xl shadow-md"
 				on:change={handleSelectChange}
 			>
 				<option value="">Springe zu ...</option>
 				{#each features as feature}
-					<option value={feature.label}>{truncateString(feature.name)}</option>
+					<option value={feature.label}>{feature.name.trim()}</option>
 				{/each}
 			</select>
 		</Control>

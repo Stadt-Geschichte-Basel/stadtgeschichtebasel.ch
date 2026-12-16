@@ -113,6 +113,12 @@ test.describe('Partner page', () => {
 		await expect(
 			page.getByRole('combobox', { name: 'Partner auf der Karte anzeigen' })
 		).toBeVisible({ timeout: 20_000 });
+		// The map and its controls use German names, as the page does
+		await expect(page.locator('canvas')).toHaveAttribute(
+			'aria-label',
+			'Karte der Kooperationspartner'
+		);
+		await expect(page.getByRole('button', { name: 'Vergrössern' })).toBeVisible();
 
 		const list = page.getByRole('region', { name: 'Liste aller Partner' });
 		const items = list.getByRole('listitem');
