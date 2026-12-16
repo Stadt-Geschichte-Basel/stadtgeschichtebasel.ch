@@ -75,7 +75,8 @@ function getUniqueOwners(activities) {
  */
 async function getActivities() {
 	try {
-		// A rebuild from preserved inputs reads a saved copy of the export (see docs/ARCHIVE.md).
+		// The archive build and a rebuild from preserved inputs read a saved copy of the export (see ARCHIVE.md).
+		// "pnpm run archive:agenda" applies the 14-day rule below when it saves the copy.
 		// Without the variable, the build fetches the live export, as before.
 		const snapshotFile = process.env.AGENDA_XML_FILE;
 		let xml;

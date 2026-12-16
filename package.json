@@ -40,6 +40,7 @@
 		"postbuild": "jampack ./build",
 		"build:preserved": "vite build && pnpm run postbuild",
 		"serve:build": "node ./src/lib/serveBuild.mjs",
+		"archive:agenda": "node ./src/lib/archiveInputs.mjs --fetch-agenda",
 		"archive:build": "node ./src/lib/archiveInputs.mjs",
 		"audit:build": "node ./src/lib/auditBuild.mjs",
 		"audit:deployment": "node ./src/lib/auditDeployment.mjs",
