@@ -18,7 +18,7 @@ The project Stadt.Geschichte.Basel ends on 31 December 2026. This repository hol
 - **Serve the preserved website:** it needs only Node. No CMS is needed. See [Serve a preserved site](ARCHIVE.md#serve-a-preserved-site).
 - **Rebuild:** use the tagged source and the inputs in the website archive. See [Rebuild from preserved inputs](ARCHIVE.md#rebuild-from-preserved-inputs).
 - **External services:** the partner map, the data stories, six audio files and embedded videos need external services. See [External dependencies](ARCHIVE.md#external-dependencies).
-- **Accessibility:** see [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung).
+- **Accessibility:** see [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) (test record of 16 December 2026) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung). A draft of the updated statement is in [docs/barrierefreiheitserklaerung-entwurf.md](docs/barrierefreiheitserklaerung-entwurf.md).
 
 ## Overview
 
