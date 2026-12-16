@@ -1,8 +1,11 @@
 name: Archive
 
-# Builds the tag of a published release in CI and packs the rendered website (with all PDFs)
-# and its CMS inputs. It attaches the files to that release. It runs for a final release only,
-# not for a pre-release (for example a release candidate). See docs/ARCHIVE.md.
+# Builds the tag of a published release in CI and packs the website archive sgb-portal-archive.tar.gz:
+# the rendered website (with all PDFs), its CMS inputs and the Agendabasel export that the build used.
+# It attaches the archive and its .sha256 file to that release. It runs for a final release only,
+# not for a pre-release (for example a release candidate). See ARCHIVE.md.
+# To repeat a failed run, use "Re-run all jobs" on the workflow run in the Actions tab.
+# The upload replaces files of the same name.
 on:
   release:
     types: [published]
@@ -16,6 +19,10 @@ jobs:
     permissions:
       # Needed to attach files to the release
       contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      # Set the repository variable ARCHIVE_NO_AGENDA to true only if the build no longer reads the agenda
+      NO_AGENDA: ${{ vars.ARCHIVE_NO_AGENDA }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,34 +40,28 @@ jobs:
           run_install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Fetch and check the agenda export
+        # Stops if the export is not available, not valid or older than 14 days
+        if: env.NO_AGENDA != 'true'
+        run: pnpm run archive:agenda
       - name: Build
+        env:
+          # The build reads the export from the step above. Without the file, an agenda route fails the build.
+          AGENDA_XML_FILE: archive/agendabasel-export.xml
         run: pnpm run build
       - name: Audit build
         run: pnpm run --silent audit:build --strict >> "$GITHUB_STEP_SUMMARY"
-      - name: Pack the inputs and the rendered website
-        env:
-          # Set the repository variable ARCHIVE_NO_AGENDA to true if the build no longer reads the agenda
-          NO_AGENDA: ${{ vars.ARCHIVE_NO_AGENDA }}
+      - name: Pack and check the website archive
         run: |
           if [ "$NO_AGENDA" = "true" ]; then
-            pnpm run archive:build -- --no-agenda
+            pnpm run archive:build --no-agenda
           else
             pnpm run archive:build
           fi
-      - name: Upload the archive as a workflow artifact (90 days)
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: sgb-portal-archive
-          path: archive/
-          # The files are already compressed
-          compression-level: 0
-          retention-days: 90
-          if-no-files-found: error
       - name: Attach the archive to the release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           gh release upload "$RELEASE_TAG" \
-            archive/sgb-portal-*.tar.gz archive/MANIFEST.json archive/SHA256SUMS \
+            archive/sgb-portal-archive.tar.gz archive/sgb-portal-archive.tar.gz.sha256 \
             --repo "$GITHUB_REPOSITORY" --clobber
