@@ -2,7 +2,7 @@
 
 The public statement is the page [Barrierefreiheitserklärung](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung). The page is CMS content in Hypotheses (page ID 5467). This repository cannot change it. This document records the tests and the limits of the portal. The test target is WCAG 2.2 level AA. The project does not claim conformity. The project ends on 31 December 2026. After that date, nobody maintains the portal or repeats these tests.
 
-[barrierefreiheitserklaerung-entwurf.md](barrierefreiheitserklaerung-entwurf.md) is a German draft of the updated statement. It uses the results of 16 December 2026. The editors must paste it into the Hypotheses page. The repository does not publish it.
+[barrierefreiheitserklaerung-entwurf.md](barrierefreiheitserklaerung-entwurf.md) is a German draft of the updated statement. It uses the results of 16 December 2026. The editors must paste it into the Hypotheses page after this pull request is deployed. The repository does not publish it.
 
 ## Test Record of 16 December 2026
 
@@ -81,4 +81,4 @@ Do not edit `src/pages` or `src/posts` in this repository.
 
 ## Editorial Task
 
-The owner must update the portal statement in Hypotheses («Portal-Erklärung in Hypotheses aktualisieren»). Use the draft [barrierefreiheitserklaerung-entwurf.md](barrierefreiheitserklaerung-entwurf.md).
+The owner must update the portal statement in Hypotheses («Portal-Erklärung in Hypotheses aktualisieren»). Use the draft [barrierefreiheitserklaerung-entwurf.md](barrierefreiheitserklaerung-entwurf.md). Paste it only after pull request #253 is merged and deployed, because the draft describes that state.

@@ -2,6 +2,8 @@
 
 This file is a draft for the editors. It is not published by this repository.
 Paste the German text below into the Hypotheses page «Barrierefreiheitserklärung» (page ID 5467).
+Paste it only after pull request #253 is merged and deployed. The results describe that state, not the current website.
+Copy the rendered text from GitHub, not the Markdown source, so that the headings and the table stay intact.
 The portal shows the page at <https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung> after the next build.
 The test record in English is in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
@@ -51,10 +53,10 @@ Das Portal ist eine statische Website. Sie wird mit SvelteKit erzeugt und auf Gi
 
 - **Grundlage:** lokaler Build des Repositorys [stadtgeschichtebasel.ch](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch) (Arbeitsstand von Pull Request #253, Commit `53591e4`) mit den Inhalten aus Hypotheses vom 16. Dezember 2026. Zum Vergleich wurde am selben Tag die veröffentlichte Website automatisch geprüft.
 - **Werkzeuge:** axe-core 4.14.1 (Regeln für WCAG 2.0, 2.1 und 2.2, Stufen A und AA), Playwright 1.64.1, Chrome 156.0.8078.4. Generator der Website: SvelteKit 2.70.4.
-- **Geprüfte Seiten:** `/`, `/baende`, `/blog`, `/blog/basel-digital-stadtgeschichte-entdecken-und-erforschen`, `/blog/radioserie-studierende-berichten-ueber-die-umnutzung-und-den-wandel-der-basler-kaserne`, `/partner`, `/data-stories` mit den acht Data-Story-Seiten, `/agenda`, `/credits`, `/projekt` und `/barrierefreiheitserklaerung`.
-- **Geprüfte Zustände:** geöffnetes Navigationsmenü (375 und 320 CSS-Pixel), benutzte Partnerauswahl auf der Karte, geschlossener Projekthinweis.
+- **Geprüfte Seiten:** `/`, `/baende`, `/blog`, `/blog/basel-digital-stadtgeschichte-entdecken-und-erforschen`, `/blog/radioserie-studierende-berichten-ueber-die-umnutzung-und-den-wandel-der-basler-kaserne`, `/partner`, `/data-stories`, `/agenda`, `/credits`, `/projekt` und `/barrierefreiheitserklaerung`. Die acht Data-Story-Seiten wurden nur auf den Titel des eingebetteten Rahmens geprüft.
+- **Geprüfte Zustände:** geöffnetes Navigationsmenü (375 und 320 CSS-Pixel), benutzte Partnerauswahl auf der Karte.
 - **Breiten:** 1280 Pixel und 320 CSS-Pixel (entspricht 400 % Zoom). Horizontales Scrollen wurde zusätzlich bei 640 CSS-Pixeln geprüft (entspricht 200 % Zoom).
-- **Manuelle, skriptgestützte Prüfungen:** Tastaturbedienung mit der Tabulatortaste und Sichtbarkeit des Fokus auf `/`, `/partner`, einem Blogbeitrag und `/data-stories`; Sprunglink zum Seiteninhalt; Fokus im Navigationsmenü und Rückgabe des Fokus mit Escape; Landmarks und Überschriftenstruktur aus dem Accessibility Tree; Titel der eingebetteten Data Stories; Alternativtexte verlinkter Bilder im ganzen Build.
+- **Manuelle, skriptgestützte Prüfungen:** Tastaturbedienung mit der Tabulatortaste und Sichtbarkeit des Fokus auf `/`, `/partner`, einem Blogbeitrag und `/data-stories`; Sprunglink zum Seiteninhalt; Fokus im Navigationsmenü und Rückgabe des Fokus mit Escape; Fokus nach dem Schliessen des Projekthinweises; Landmarks und Überschriftenstruktur aus dem Accessibility Tree; Titel der eingebetteten Data Stories; Alternativtexte verlinkter Bilder im ganzen Build.
 - **Ergebnis:** axe-core meldet auf allen geprüften Seiten und in allen geprüften Zuständen keine Verstösse, ausser bei den Filtern der Agenda (siehe unten). Keine Seite scrollt bei 320 oder 640 CSS-Pixeln horizontal. Jeder geprüfte Tabulatorstopp hat einen sichtbaren Fokus und liegt im sichtbaren Bereich. Alle verlinkten Bilder haben einen Namen.
 - **Nicht geprüft:** Screenreader (zum Beispiel VoiceOver oder NVDA), Bedienung mit Touch, andere Browser als Chrome, Textvergrösserung ohne Zoom, PDF-Dateien, Audiodateien und die Inhalte Dritter (ArcGIS StoryMaps, Vimeo, YouTube, Agendabasel, swisstopo).
 
