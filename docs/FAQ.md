@@ -12,7 +12,7 @@ Yes! This project is open source under the GNU Affero General Public License v3.
 
 ### Who maintains this project?
 
-The project is maintained by the Stadt.Geschichte.Basel team at the University of Basel, with main contributors including Moritz Mähr, Nico Görlich, and Moritz Twente.
+The Stadt.Geschichte.Basel team built the portal. Main contributors are Moritz Mähr, Nico Görlich and Moritz Twente. The project ends on 31 December 2026. Nobody maintains the repository after that date.
 
 ### Can I use this code for my own project?
 
@@ -66,6 +66,10 @@ The build process includes:
 
 First builds are slower; subsequent builds use caching to speed up the process.
 
+### Can I rebuild the site if the CMS is gone?
+
+Yes, if you have the website archive `sgb-portal-archive.tar.gz`. See [Rebuild from preserved inputs](../ARCHIVE.md#rebuild-from-preserved-inputs). Without the website archive, you cannot rebuild the content.
+
 ### Can I run this project without the CMS content?
 
 Technically yes, but the site will be missing most of its content. The prebuild step is essential for a functional site. For development on components or features that don't rely on CMS content, you can work without running prebuild.
@@ -74,11 +78,11 @@ Technically yes, but the site will be missing most of its content. The prebuild 
 
 ### Which package manager should I use?
 
-Use **pnpm** (version 9+). The project is configured specifically for pnpm and uses its features. npm and yarn may not work correctly.
+Use **pnpm** 9.15.9 (set in `packageManager`). The project is configured specifically for pnpm and uses its features. npm and yarn may not work correctly.
 
 ### What Node.js version do I need?
 
-Node.js version 20 or 24. Check your version with `node --version`. We recommend using [nvm](https://github.com/nvm-sh/nvm) to manage Node versions.
+Node.js 22 (tested in CI and set in `.nvmrc`). The engines field allows Node 20 to 24. Check your version with `node --version`. Use [nvm](https://github.com/nvm-sh/nvm) to manage Node versions.
 
 ### How do I run the development server?
 
@@ -136,7 +140,7 @@ No. Content is managed through the CMS and downloaded during the prebuild step. 
 
 ### What happens if the CMS is down?
 
-The prebuild script will fail. Since the site is static, the existing deployed version remains accessible. Once the CMS is back online, you can run prebuild again.
+The prebuild script will fail. Since the site is static, the existing deployed version remains accessible. To rebuild without the CMS, use preserved inputs (see [Archive](../ARCHIVE.md)).
 
 ## Deployment Questions
 
@@ -286,37 +290,16 @@ See the badge in the README for current scores.
 
 ### Is the site accessible?
 
-Yes! The project prioritizes accessibility and complies with WCAG 2.1 AA standards. See the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung/).
+The project tested the portal against WCAG 2.2 level AA. It does not claim conformity. See the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung/) and [Accessibility](ACCESSIBILITY.md) for the tests and the known limits.
 
 ### How is accessibility tested?
 
-- Automated tools (Lighthouse, axe)
-- Manual keyboard navigation testing
-- Screen reader testing
-- Color contrast verification
-- Neurodiversity-friendly design guidelines
+- Automated axe-core tests with Playwright on representative pages (`tests/accessibility.test.js`)
+- A check that pages do not scroll horizontally at 320 CSS pixels
+- Keyboard tests of the skip link, the project notice and the mobile menu
 
-### How can I contribute to accessibility?
-
-- Test with keyboard navigation
-- Use a screen reader to test changes
-- Ensure proper semantic HTML
-- Add ARIA labels where needed
-- Verify color contrast ratios
+The repository has no record of a screen reader test.
 
 ## Still Have Questions?
 
-If your question isn't answered here:
-
-1. Check the [README.md](../README.md) documentation
-2. Search [existing issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
-3. Browse [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions)
-4. Ask a new question in Discussions
-5. Contact maintainers via GitHub
-
-## Need Help?
-
-- 🚨 **Bug Reports**: [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
-- 🎁 **Feature Requests**: [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues)
-- 💬 **General Questions**: [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/discussions)
-- 🛡 **Security Issues**: [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues) (use security template)
+Read the [README.md](../README.md), [Archive](../ARCHIVE.md) and the existing [issues](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues). The project ends on 31 December 2026. After that date, the project gives no support. For a security issue, follow [SECURITY.md](../SECURITY.md).

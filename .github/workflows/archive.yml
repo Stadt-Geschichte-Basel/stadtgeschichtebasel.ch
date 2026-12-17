@@ -1,0 +1,67 @@
+name: Archive
+
+# Builds the tag of a published release in CI and packs the website archive sgb-portal-archive.tar.gz:
+# the rendered website (with all PDFs), its CMS inputs and the Agendabasel export that the build used.
+# It attaches the archive and its .sha256 file to that release. It runs for a final release only,
+# not for a pre-release (for example a release candidate). See ARCHIVE.md.
+# To repeat a failed run, use "Re-run all jobs" on the workflow run in the Actions tab.
+# The upload replaces files of the same name.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  archive:
+    if: ${{ !github.event.release.prerelease && github.repository == 'Stadt-Geschichte-Basel/stadtgeschichtebasel.ch' }}
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to attach files to the release
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+      # Set the repository variable ARCHIVE_NO_AGENDA to true only if the build no longer reads the agenda
+      NO_AGENDA: ${{ vars.ARCHIVE_NO_AGENDA }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          run_install: false
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Fetch and check the agenda export
+        # Stops if the export is not available, not valid or older than 14 days
+        if: env.NO_AGENDA != 'true'
+        run: pnpm run archive:agenda
+      - name: Build
+        env:
+          # The build reads the export from the step above. Without the file, an agenda route fails the build.
+          AGENDA_XML_FILE: archive/agendabasel-export.xml
+        run: pnpm run build
+      - name: Audit build
+        run: pnpm run --silent audit:build --strict >> "$GITHUB_STEP_SUMMARY"
+      - name: Pack and check the website archive
+        run: |
+          if [ "$NO_AGENDA" = "true" ]; then
+            pnpm run archive:build --no-agenda
+          else
+            pnpm run archive:build
+          fi
+      - name: Attach the archive to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            archive/sgb-portal-archive.tar.gz archive/sgb-portal-archive.tar.gz.sha256 \
+            --repo "$GITHUB_REPOSITORY" --clobber
