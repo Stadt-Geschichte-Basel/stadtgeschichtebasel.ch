@@ -10,10 +10,10 @@
 		{ label: 'Startseite', path: '/' },
 		{ label: 'Agenda', path: '/agenda' },
 		{ label: 'Bände', path: '/baende' },
+		{ label: 'Forschung', href: 'https://forschung.stadtgeschichtebasel.ch/', external: true },
 		{ label: 'Blog', path: '/blog' },
 		{ label: 'Partner', path: '/partner' },
 		{ label: 'Projekt', path: '/projekt' },
-		{ label: 'Forschung', href: 'https://forschung.stadtgeschichtebasel.ch/', external: true },
 		{ label: 'Über uns', path: '/ueber-uns' }
 	];
 	$: currentURL = $page.url.pathname;
