@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Give each data story frame the title of its story.
 - Document the Euclid Circular B decision: the project holds a licence. Third parties need their own licence.
 - Remove support statements that conflict with the project end. Align the Node and pnpm versions and the accessibility description with the tests.
+- Move Forschung after Bände in the main menu.
 - Ignore `.claude/worktrees` in lint.
 
 ### Known limits
