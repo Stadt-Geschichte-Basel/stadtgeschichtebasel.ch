@@ -29,6 +29,13 @@ Final release at the project end.
 - Move Forschung after Bände in the main menu.
 - Ignore `.claude/worktrees` in lint.
 
+### Security
+
+- Update `vite` to 6.4.6. This removes the critical finding.
+- Update `@divriots/jampack` to 0.35.0. This brings `esbuild` 0.25.12 and `file-type` 21.3.4.
+- Update `semver` to 7.8.6.
+- List the 17 remaining findings in `SECURITY.md`.
+
 ### Known limits
 
 - The build does not download the six Radio X audio files. They stay on Hypotheses.
