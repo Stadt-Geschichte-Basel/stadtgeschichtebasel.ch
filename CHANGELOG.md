@@ -5,11 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/compare/v1.0.0-rc.1...HEAD)
+## [1.0.0](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/releases/tag/v1.0.0) - 2026-12-29
+
+Final release at the project end.
 
 ### Added
 
-- `docs/ARCHIVE.md`: components, external services, preservation, local serving and rebuild from preserved inputs
+- `ARCHIVE.md`: components, external services, preservation, local serving and rebuild from preserved inputs
 - `docs/ACCESSIBILITY.md`: tests and known limits
 - `AGENDA_XML_FILE` to build with a saved Agendabasel export. The live build is unchanged.
 - `pnpm run archive:build`, `pnpm run build:preserved` and `pnpm run serve:build`
@@ -27,11 +29,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Move Forschung after Bände in the main menu.
 - Ignore `.claude/worktrees` in lint.
 
+### Security
+
+- Update `vite` to 6.4.6. This removes the critical finding.
+- Update `@divriots/jampack` to 0.35.0. This brings `esbuild` 0.25.12 and `file-type` 21.3.4.
+- Update `semver` to 7.8.6.
+- List the 17 remaining findings in `SECURITY.md`.
+
 ### Known limits
 
 - The build does not download the six Radio X audio files. They stay on Hypotheses.
 - The data stories are external ArcGIS StoryMaps pages.
-- `pnpm run check` reports 58 type errors, as on `v1.0.0-rc.1`.
+- `pnpm run check` reports 57 type errors.
 
 ## [1.0.0-rc.1](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/releases/tag/v1.0.0-rc.1) - 2026-12-09
 
