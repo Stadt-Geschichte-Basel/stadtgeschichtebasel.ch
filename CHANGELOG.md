@@ -40,7 +40,7 @@ Final release at the project end.
 
 - The build does not download the six Radio X audio files. They stay on Hypotheses.
 - The data stories are external ArcGIS StoryMaps pages.
-- `pnpm run check` reports 58 type errors, as on `v1.0.0-rc.1`.
+- `pnpm run check` reports 57 type errors.
 
 ## [1.0.0-rc.1](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/releases/tag/v1.0.0-rc.1) - 2026-12-09
 
