@@ -99,7 +99,7 @@
 	 * The list of events which occur afterwards.
 	 * @type {ProcessedEvent[]}
 	 */
-	let afterwardsEvents = processedEvents.filter((event) => new Date(event.startDate) > afterwards);
+	let afterwardsEvents = processedEvents.filter((event) => new Date(event.startDate) >= afterwards);
 
 	/**
 	 * The list of events which are currently filtered.

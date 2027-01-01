@@ -33,7 +33,7 @@ The workflow has two jobs:
 
 The `deploy` job needs no secret. It gets a short-lived token from GitHub (`id-token: write`).
 
-A newer run cancels an older run on the same branch (`concurrency`). Thus an older build cannot deploy after a newer build.
+A newer run cancels an older run of the same event on the same branch (`concurrency`). A push does not cancel a manual deployment. Thus an older build cannot deploy after a newer build.
 
 Before the custom domain is set, GitHub Pages serves the site at `https://dokumentation.stadtgeschichtebasel.ch/stadtgeschichtebasel.ch/`. At this URL, the absolute links to CSS and JavaScript do not work. The deployment audit checks status codes only, so it still works there.
 

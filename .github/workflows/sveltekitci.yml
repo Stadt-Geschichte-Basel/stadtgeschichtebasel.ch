@@ -12,9 +12,10 @@ on:
 
 permissions: {}
 
-# A newer run cancels an older run on the same ref, so an older build cannot deploy after a newer one
+# A newer run cancels an older run of the same event on the same ref, so an older build cannot deploy after a newer one.
+# A push does not cancel a manual deployment.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:

@@ -139,6 +139,7 @@ After version 1.0.0, the agenda is a saved copy in `static/agenda.json`. It come
 Then the workflow skips `archive:agenda` and passes `--no-agenda` to `archive:build`.
 The archive then holds no Agendabasel export.
 The build step keeps `AGENDA_XML_FILE`. The code after version 1.0.0 ignores it.
+For a local build of this later code, skip `archive:agenda`, omit `AGENDA_XML_FILE` and run `pnpm run archive:build --no-agenda`. A rebuild then has no `archive/` folder to copy.
 
 To test the steps on a local computer, use Node 22 and pnpm 9.15.9. Run them from the repository root:
 
