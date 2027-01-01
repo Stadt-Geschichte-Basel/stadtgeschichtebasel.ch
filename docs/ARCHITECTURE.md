@@ -363,9 +363,9 @@ On push to `main` or pull request:
 7. **Build**: `pnpm run build`
 8. **Audit**: `pnpm run audit:build --strict`, with the report in the job summary
 9. **Test**: `pnpm run test`
-10. **Upload**: (only on main) Upload `build/` as the GitHub Pages artifact
+10. **Upload**: (only on a manual start on `main`) Upload `build/` as the GitHub Pages artifact
 
-The job `deploy` then deploys the artifact to GitHub Pages. It runs `pnpm run audit:deployment` against the deployed site and adds the report to the job summary.
+On a manual start on `main`, the job `deploy` then deploys the artifact to GitHub Pages. It runs `pnpm run audit:deployment` against the deployed site and adds the report to the job summary.
 
 ### Deployment to GitHub Pages
 

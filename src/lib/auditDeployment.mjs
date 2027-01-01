@@ -23,7 +23,6 @@ const criticalPaths = [
 	'/',
 	'/robots.txt',
 	'/sitemap.xml',
-	'/rss.xml',
 	'/posts.json',
 	'/pages.json',
 	'/agenda.json',

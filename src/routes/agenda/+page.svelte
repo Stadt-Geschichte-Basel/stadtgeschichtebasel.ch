@@ -24,7 +24,8 @@
 
 	/** @type {import('./$types').PageData} */
 	export let data;
-	const today = new Date();
+	// The agenda is a saved copy (static/agenda.json). The date is fixed, so the list does not empty itself.
+	const today = new Date(2027, 0, 1);
 	const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
 	const afterwards = new Date(today.getFullYear(), today.getMonth() + 2, 1);
 	const monthNames = [
@@ -46,7 +47,7 @@
 	const afterwardsMonthName = monthNames[(nextMonth.getMonth() + 1) % 12];
 
 	/**
-	 * Filters events which occur after today's date.
+	 * Filters events which occur on or after the date of the saved copy.
 	 * @param {Event[]} events - The list of events to filter.
 	 * @returns {ProcessedEvent[]} - The filtered list of events.
 	 */
@@ -54,7 +55,7 @@
 		events
 			.filter((event) => {
 				const startDate = new Date(event.startDate);
-				return startDate > today;
+				return startDate >= today;
 			})
 			.map((event) => ({
 				...event,
@@ -98,7 +99,7 @@
 	 * The list of events which occur afterwards.
 	 * @type {ProcessedEvent[]}
 	 */
-	let afterwardsEvents = processedEvents.filter((event) => new Date(event.startDate) > afterwards);
+	let afterwardsEvents = processedEvents.filter((event) => new Date(event.startDate) >= afterwards);
 
 	/**
 	 * The list of events which are currently filtered.
@@ -145,6 +146,13 @@
 		In Zusammenarbeit mit unseren Ko&shy;ope&shy;rations&shy;partnern präsentieren wir Ihnen eine
 		vielfältige Auswahl an Veranstaltungen, die im Raum Basel stattfinden.
 	</p>
+	<p>
+		<strong
+			>Diese Agenda zeigt den Stand vom 1. Januar 2027 und wird nicht mehr aktualisiert.</strong
+		>
+		Aktuelle Veranstaltungen finden Sie auf
+		<a href="https://agendabasel.ch" rel="noopener nofollow" target="_blank">agendabasel.ch</a>.
+	</p>
 	<RadioGroup
 		display="flex items-center"
 		background="bg-white"
@@ -152,13 +160,13 @@
 		active="variant-filled-primary"
 		hover="hover:variant-ringed-primary hover:ring-2"
 	>
-		<RadioItem bind:group={agenda} name="justify" value={'events'}
+		<RadioItem bind:group={agenda} name="agenda" value={'events'}
 			>Ver&shy;anstal&shy;tungen ({processedEvents.length})</RadioItem
 		>
-		<RadioItem bind:group={agenda} name="justify" value={'exhibitions'}
+		<RadioItem bind:group={agenda} name="agenda" value={'exhibitions'}
 			>Dauer&shy;aus&shy;stellungen ({exhibitions.length})</RadioItem
 		>
-		<RadioItem bind:group={agenda} name="justify" value={'info'}
+		<RadioItem bind:group={agenda} name="agenda" value={'info'}
 			><span class="sr-only">Information</span><span aria-hidden="true">ⓘ</span></RadioItem
 		>
 	</RadioGroup>
@@ -170,13 +178,13 @@
 			active="variant-filled-primary"
 			hover="hover:variant-ringed-primary hover:ring-2"
 		>
-			<RadioItem bind:group={filter} name="justify" value={0}
+			<RadioItem bind:group={filter} name="filter" value={0}
 				>{thisMonthName} ({thisMonthEvents.length})</RadioItem
 			>
-			<RadioItem bind:group={filter} name="justify" value={1}
+			<RadioItem bind:group={filter} name="filter" value={1}
 				>{nextMonthName} ({nextMonthEvents.length})</RadioItem
 			>
-			<RadioItem bind:group={filter} name="justify" value={2}
+			<RadioItem bind:group={filter} name="filter" value={2}
 				>{afterwardsMonthName} und später ({afterwardsEvents.length})</RadioItem
 			>
 		</RadioGroup>
@@ -228,10 +236,8 @@
 				rel="noopener nofollow"
 				target="_blank">agendabasel.ch</a
 			>
-			und werden der <a href="/ueber-uns">{config.title}</a> im Rahmen einer Kooperation kostenlos
-			zur Verfügung gestellt. Falls Sie eine Veranstaltung oder Ausstellung auf
-			{config.title} publizieren möchten, wenden Sie sich bitte direkt an agendabasel.ch oder an
-			<a href="mailto:{config.email}">{config.email}</a>. Die {config.author}
+			und wurden der <a href="/ueber-uns">{config.title}</a> im Rahmen einer Kooperation kostenlos
+			zur Verfügung gestellt. Neue Veranstaltungen und Ausstellungen nehmen wir nicht mehr auf. Die {config.author}
 			übernimmt keine Verantwortung für die Richtigkeit der Daten.
 		</p>
 	{/if}

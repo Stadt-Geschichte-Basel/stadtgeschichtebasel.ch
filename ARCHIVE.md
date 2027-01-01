@@ -86,12 +86,12 @@ The minimum to inspect the site is `build/` alone.
 
 1. `prebuild` runs `src/lib/downloadPostsPagesAssets.mjs`. The script deletes `static/files`. Then it reads the Hypotheses REST API (`wp-json/wp/v2`): posts, pages, categories and media. It reads the post pages to get the DOI (`citation_doi`). It downloads each file under `/files/` and converts raster images to WebP. It writes `src/pages/*.md` and `src/posts/*.md`.
 2. `vite build` pre-renders all routes to `build/`. Two routes read the network at this step:
-   - `agenda.json` reads `https://agendabasel.ch/xmlexport/kzexport-basel.xml`. The build fails if the export is older than 14 days or not available. If `AGENDA_XML_FILE` names a file, the route reads that file and skips the 14-day check.
+   - Version 1.0.0 only: `agenda.json` reads `https://agendabasel.ch/xmlexport/kzexport-basel.xml`. The build fails if the export is older than 14 days or not available. If `AGENDA_XML_FILE` names a file, the route reads that file and skips the 14-day check.
    - `credits` reads the contributors from the GitHub API. If this fails, the page shows an empty list.
 3. `postbuild` runs Jampack on `build/`.
 
 The CI workflow (`.github/workflows/sveltekitci.yml`) then audits the build, runs the tests and deploys `build/` to GitHub Pages.
-It runs on every push to `main` and every day at 00:00 UTC.
+It deploys only after a manual start on `main`. There is no schedule.
 The archive workflow does not use its artifacts.
 
 ## Create the website archive
@@ -135,10 +135,11 @@ The upload replaces files of the same name.
 Publish the final release as a release, not as a pre-release. Changing a pre-release to a release does not start the workflow.
 The build reads the live CMS. Publish the final release after the final editorial switch, so that the archive holds the accepted state.
 
-If the final build no longer reads the agenda, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before you publish the release.
+After version 1.0.0, the agenda is a saved copy in `static/agenda.json`. It comes from the website archive of version 1.0.0. The event texts come from Agendabasel. The AGPL does not cover them. The build no longer reads the Agendabasel export. For a later release, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before you publish the release.
 Then the workflow skips `archive:agenda` and passes `--no-agenda` to `archive:build`.
 The archive then holds no Agendabasel export.
-The build step keeps `AGENDA_XML_FILE`. If an agenda route still exists, the build fails on the missing file.
+The build step keeps `AGENDA_XML_FILE`. The code after version 1.0.0 ignores it.
+For a local build of this later code, skip `archive:agenda`, omit `AGENDA_XML_FILE` and run `pnpm run archive:build --no-agenda`. A rebuild then has no `archive/` folder to copy.
 
 To test the steps on a local computer, use Node 22 and pnpm 9.15.9. Run them from the repository root:
 
@@ -263,18 +264,16 @@ The three website archives are `sgb-portal-archive.tar.gz` (this repository), `s
 3. Wait for the deploy to finish. Then check and accept the live site.
 4. Publish the final release for the tag (not as a pre-release). The archive workflow builds the website archive and attaches it.
 5. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
-6. After the check, switch off the agenda and the feed. The archive holds the agenda as it was at the release.
+6. After the check, replace the live agenda with a saved copy. Switch off the feed and the automatic deployment. The archive holds the agenda and the feed as they were at the release.
 7. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
 
-If the build no longer reads the agenda before the release, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before step 4.
+Version 1.0.0 of 1 January 2027 followed steps 1 to 6.
 
 Do not commit the website archive to this repository.
 
 ## Open decisions
 
-- Whether to stop the daily schedule in `sveltekitci.yml` after the final deployment. The schedule runs the build against the live CMS and the live agenda.
 - Whether to download the six audio files. The build does not support `.m4a` today.
-- How to switch off the agenda and the feed after the release.
 
 ## What was tested
 

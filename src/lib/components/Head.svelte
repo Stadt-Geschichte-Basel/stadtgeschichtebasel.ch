@@ -135,9 +135,6 @@
 	<!-- Manifest link -->
 	<link rel="manifest" href="/manifest.webmanifest" />
 
-	<!-- RSS feed -->
-	<link rel="alternate" type="application/rss+xml" href="/rss.xml" />
-
 	<!-- Sitemap link -->
 	<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 

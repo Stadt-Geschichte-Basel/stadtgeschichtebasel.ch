@@ -30,6 +30,19 @@ test('Check navigation menu items', async ({ page }) => {
 	await expect(page.locator('nav >> text=Über uns')).toBeVisible();
 });
 
+test('Check that the agenda is a fixed copy with a note', async ({ page }) => {
+	await page.clock.setFixedTime(new Date('2030-06-15T12:00:00Z'));
+	await page.goto('/agenda');
+	const main = page.locator('#page-content');
+	await expect(main).toContainText(
+		'Diese Agenda zeigt den Stand vom 1. Januar 2027 und wird nicht mehr aktualisiert.'
+	);
+	await expect(
+		main.locator('[data-testid="radio-item"]', { hasText: /Januar \([1-9]\d*\)/ })
+	).toBeVisible();
+	await expect(main.locator('article').first()).toBeVisible();
+});
+
 test('Check footer content and accessibility', async ({ page }) => {
 	await page.goto('/');
 	const footer = page.getByRole('contentinfo');

@@ -178,23 +178,3 @@ export const maskableicon = {
 		type: 'image/png'
 	}
 };
-
-/**
- * The partners associated with the website.
- * @type {Array<string>}
- */
-export const partners = [
-	'Antikenmuseum Basel und Sammlung Ludwig',
-	'Basler Papiermühle',
-	'Historisches Museum',
-	'Jüdisches Museum der Schweiz',
-	'Kunstmuseum Basel',
-	'Literaturspur',
-	'Museum der Kulturen Basel',
-	'Naturhistorisches Museum Basel',
-	'Museum.BL',
-	'Pharmaziemuseum der Universität Basel',
-	'S AM Schweizerisches Architekturmuseum',
-	'Verein Frauenstadtrundgang Basel',
-	'Volkshochschule beider Basel'
-];
