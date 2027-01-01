@@ -258,12 +258,15 @@ The three website archives are `sgb-portal-archive.tar.gz` (this repository), `s
 
 ## Final release
 
-1. Do the final editorial switch on Hypotheses (agenda, feed, closure articles).
-2. Wait for the deploy of `sveltekitci.yml` on `main` to finish.
-3. If the build no longer reads the agenda, set the repository variable `ARCHIVE_NO_AGENDA` to `true`.
+1. Publish the closure article on Hypotheses.
+2. Merge the release change (version and date). This starts a deploy of `sveltekitci.yml` on `main`.
+3. Wait for the deploy to finish. Then check and accept the live site.
 4. Publish the final release for the tag (not as a pre-release). The archive workflow builds the website archive and attaches it.
 5. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
-6. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
+6. After the check, switch off the agenda and the feed. The archive holds the agenda as it was at the release.
+7. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
+
+If the build no longer reads the agenda before the release, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before step 4.
 
 Do not commit the website archive to this repository.
 
@@ -271,7 +274,7 @@ Do not commit the website archive to this repository.
 
 - Whether to stop the daily schedule in `sveltekitci.yml` after the final deployment. The schedule runs the build against the live CMS and the live agenda.
 - Whether to download the six audio files. The build does not support `.m4a` today.
-- The final editorial switch (agenda, feed, closure articles). It is not part of this change.
+- How to switch off the agenda and the feed after the release.
 
 ## What was tested
 
