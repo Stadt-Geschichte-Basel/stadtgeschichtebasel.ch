@@ -25,6 +25,7 @@ const criticalPaths = [
 	'/sitemap.xml',
 	'/posts.json',
 	'/pages.json',
+	'/agenda.json',
 	'/manifest.webmanifest'
 ];
 

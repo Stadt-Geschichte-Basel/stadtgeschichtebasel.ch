@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/compare/v1.0.0...HEAD)
 
+### Changed
+
+- The agenda is a saved copy of 1 January 2027 (`static/agenda.json`). A note on the page says that nobody updates it. The build no longer reads Agendabasel.
+
+### Fixed
+
+- The agenda shows the events on load. The two filter groups had the same name, so the preselection was lost.
+
 ### Removed
 
-- Agenda (`/agenda`, `/agenda.json`) and RSS feed (`/rss.xml`). The website archive of version 1.0.0 holds both.
+- RSS feed (`/rss.xml`). The website archive of version 1.0.0 holds it.
 - Daily deployment, deployment on push and the `repository_dispatch` event. Only a manual start on `main` deploys the site.
 
 ## [1.0.0](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/releases/tag/v1.0.0) - 2027-01-01

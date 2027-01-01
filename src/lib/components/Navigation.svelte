@@ -8,6 +8,7 @@
 	const drawerClose = () => drawerStore.close();
 	const navItems = [
 		{ label: 'Startseite', path: '/' },
+		{ label: 'Agenda', path: '/agenda' },
 		{ label: 'Bände', path: '/baende' },
 		{ label: 'Forschung', href: 'https://forschung.stadtgeschichtebasel.ch/', external: true },
 		{ label: 'Blog', path: '/blog' },

@@ -33,7 +33,7 @@ The digital platform for research data can be found at [forschung.stadtgeschicht
 ## Key Features
 
 - **Fast Static Website**: The website is built with SvelteKit, providing a fast and responsive user experience.
-- **Interactive Features**: The website includes an interactive map. Version 1.0.0 also had an agenda and an RSS feed.
+- **Interactive Features**: The website includes an interactive map and a saved copy of the agenda of 1 January 2027.
 - **Accessibility Testing**: Automated axe-core tests (WCAG 2.2 AA as the target) and keyboard checks cover representative pages. The project does not claim conformity. See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) and the [accessibility statement](https://stadtgeschichtebasel.ch/barrierefreiheitserklaerung/).
 
 ![Lighthouse Score](/assets/images/pagespeed-insights.svg)

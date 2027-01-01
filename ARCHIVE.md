@@ -135,10 +135,10 @@ The upload replaces files of the same name.
 Publish the final release as a release, not as a pre-release. Changing a pre-release to a release does not start the workflow.
 The build reads the live CMS. Publish the final release after the final editorial switch, so that the archive holds the accepted state.
 
-The agenda and the RSS feed are not in the code after version 1.0.0. For a later release, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before you publish the release.
+After version 1.0.0, the agenda is a saved copy in `static/agenda.json`. It comes from the website archive of version 1.0.0. The event texts come from Agendabasel. The AGPL does not cover them. The build no longer reads the Agendabasel export. For a later release, set the repository variable `ARCHIVE_NO_AGENDA` to `true` before you publish the release.
 Then the workflow skips `archive:agenda` and passes `--no-agenda` to `archive:build`.
 The archive then holds no Agendabasel export.
-The build step keeps `AGENDA_XML_FILE`. If an agenda route still exists, the build fails on the missing file.
+The build step keeps `AGENDA_XML_FILE`. The code after version 1.0.0 ignores it.
 
 To test the steps on a local computer, use Node 22 and pnpm 9.15.9. Run them from the repository root:
 
@@ -263,7 +263,7 @@ The three website archives are `sgb-portal-archive.tar.gz` (this repository), `s
 3. Wait for the deploy to finish. Then check and accept the live site.
 4. Publish the final release for the tag (not as a pre-release). The archive workflow builds the website archive and attaches it.
 5. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
-6. After the check, switch off the agenda, the feed and the automatic deployment. The archive holds the agenda and the feed as they were at the release.
+6. After the check, replace the live agenda with a saved copy. Switch off the feed and the automatic deployment. The archive holds the agenda and the feed as they were at the release.
 7. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
 
 Version 1.0.0 of 1 January 2027 followed steps 1 to 6.

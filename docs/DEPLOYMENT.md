@@ -78,7 +78,7 @@ pnpm run audit:deployment [baseURL]
 
 The default base URL is `https://stadtgeschichtebasel.ch`. The base URL can have a path. The audit checks these items:
 
-- The critical URLs return 200: `/`, `/robots.txt`, `/sitemap.xml`, `/posts.json`, `/pages.json` and `/manifest.webmanifest`.
+- The critical URLs return 200: `/`, `/robots.txt`, `/sitemap.xml`, `/posts.json`, `/pages.json`, `/agenda.json` and `/manifest.webmanifest`.
 - Each URL in the sitemap returns 200.
 - Each legacy URL in `archive.json` returns 200.
 - Each legacy URL with a `slug` has a meta refresh to that `slug`, and the `slug` returns 200.
