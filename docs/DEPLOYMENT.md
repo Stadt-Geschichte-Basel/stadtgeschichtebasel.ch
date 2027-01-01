@@ -18,18 +18,17 @@ The CI workflow deploys the site to GitHub Pages. Before [#222](https://github.c
 
 The workflow `.github/workflows/sveltekitci.yml` starts on these events:
 
+- a pull request to `main`
 - a push to `main`
-- every day at 00:00 UTC, to get new CMS content
 - a manual start (`workflow_dispatch`)
-- a `repository_dispatch` event
 
-A pull request runs the build and the tests, but it does not deploy.
+Only a manual start on `main` deploys the site. A pull request and a push run the build and the tests, but they do not deploy. To deploy, run `gh workflow run sveltekitci.yml --ref main`.
 
 The workflow has two jobs:
 
 | Job           | Steps                                                                                                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sveltekitci` | Lint, unit tests, build, build audit, Playwright tests. On `main`, it uploads `build/` as the GitHub Pages artifact.                                                              |
+| `sveltekitci` | Lint, unit tests, build, build audit, Playwright tests. On a manual start on `main`, it uploads `build/` as the GitHub Pages artifact.                                            |
 | `deploy`      | Deploys the artifact to GitHub Pages with `actions/deploy-pages`. Then it runs `src/lib/auditDeployment.mjs` against the GitHub Pages URL and adds the report to the job summary. |
 
 The `deploy` job needs no secret. It gets a short-lived token from GitHub (`id-token: write`).
@@ -79,7 +78,7 @@ pnpm run audit:deployment [baseURL]
 
 The default base URL is `https://stadtgeschichtebasel.ch`. The base URL can have a path. The audit checks these items:
 
-- The critical URLs return 200: `/`, `/robots.txt`, `/sitemap.xml`, `/rss.xml`, `/posts.json`, `/pages.json`, `/agenda.json` and `/manifest.webmanifest`.
+- The critical URLs return 200: `/`, `/robots.txt`, `/sitemap.xml`, `/posts.json`, `/pages.json` and `/manifest.webmanifest`.
 - Each URL in the sitemap returns 200.
 - Each legacy URL in `archive.json` returns 200.
 - Each legacy URL with a `slug` has a meta refresh to that `slug`, and the `slug` returns 200.

@@ -71,6 +71,8 @@ Do not edit `src/pages` or `src/posts` in this repository.
 
 ## Known Limits
 
+The agenda is not on the website after version 1.0.0. Its limit applies to the archive of version 1.0.0 only.
+
 | Barrier                                                                                                                                                           | Effect                                                                       | Alternative                                                                                       |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | The agenda filter buttons (Skeleton `RadioGroup`) have the axe violation `nested-interactive` (3). The preselected button reports `aria-checked="false"` on load. | Screen readers can announce the filter incompletely or with the wrong state. | The same events are on [Agendabasel](https://agendabasel.ch/).                                    |

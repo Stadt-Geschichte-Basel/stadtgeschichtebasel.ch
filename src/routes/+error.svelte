@@ -37,7 +37,6 @@
 		<li>
 			Die <a href="/">Startseite</a> bietet einen Überblick über diese Webseite.
 		</li>
-		<li>In der <a href="/agenda">Agenda</a> finden Sie alle Veranstaltungen.</li>
 		<li>Im <a href="/blog">Blog</a> finden Sie Beiträge zur Geschichte Basels.</li>
 	</ul>
 </Container>

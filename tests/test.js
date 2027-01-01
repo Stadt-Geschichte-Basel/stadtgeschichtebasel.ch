@@ -22,7 +22,6 @@ pages.forEach((page) => {
 test('Check navigation menu items', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('nav >> text=Startseite')).toBeVisible();
-	await expect(page.locator('nav >> text=Agenda')).toBeVisible();
 	await expect(page.locator('nav >> text=Bände')).toBeVisible();
 	await expect(page.locator('nav >> text=Blog')).toBeVisible();
 	await expect(page.locator('nav >> text=Partner')).toBeVisible();

@@ -7,10 +7,8 @@ on:
   push:
     branches:
       - main
-  schedule:
-    - cron: 0 0 * * *
+  # The only event that deploys. There is no schedule and no automatic deployment after the project end.
   workflow_dispatch: null
-  repository_dispatch:
 
 permissions: {}
 
@@ -73,14 +71,14 @@ jobs:
       - name: Test
         run: pnpm run test
       - name: Upload GitHub Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'Stadt-Geschichte-Basel/stadtgeschichtebasel.ch'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Stadt-Geschichte-Basel/stadtgeschichtebasel.ch'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build
 
   deploy:
     needs: sveltekitci
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'Stadt-Geschichte-Basel/stadtgeschichtebasel.ch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'Stadt-Geschichte-Basel/stadtgeschichtebasel.ch'
     runs-on: ubuntu-latest
     permissions:
       contents: read

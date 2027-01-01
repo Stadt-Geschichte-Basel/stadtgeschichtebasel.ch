@@ -11,7 +11,7 @@ export async function GET({ fetch }) {
 	const posts = await fetch('/posts.json').then((res) => res.json());
 	const categories = [...new Set(posts.flatMap((post) => post.categories))];
 	const pages = await fetch('/pages.json').then((res) => res.json());
-	const staticPages = ['agenda', 'archiv', 'blog', 'credits', 'partner'];
+	const staticPages = ['archiv', 'blog', 'credits', 'partner'];
 	let xml = '<?xml version="1.0" encoding="UTF-8"?>';
 	xml +=
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">';

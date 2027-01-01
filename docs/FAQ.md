@@ -135,8 +135,7 @@ No. Content is managed through the CMS and downloaded during the prebuild step. 
 ### How do I update content on the live site?
 
 1. Update content in the CMS (hypotheses.org)
-2. The CI/CD pipeline automatically runs prebuild and redeploys
-3. Alternatively, manually run prebuild and push changes
+2. Start the workflow by hand: `gh workflow run sveltekitci.yml --ref main`. There is no automatic deployment.
 
 ### What happens if the CMS is down?
 
@@ -150,7 +149,7 @@ The CI deploys the site to [GitHub Pages](https://docs.github.com/en/pages). `st
 
 ### How does deployment work?
 
-When changes are pushed to the `main` branch:
+A push to `main` runs the checks only. To deploy, start the workflow by hand on `main`:
 
 1. GitHub Actions runs the CI/CD pipeline
 2. The code is linted, tested, and built
